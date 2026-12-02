@@ -94,7 +94,8 @@
     'book-12': { reads: 890, downloads: 545 }, // على بصيرة (2019)
     'book-13': { reads: 1260, downloads: 780 }, // دكتوراه - واقع تربية المواطنة (2016)
     'book-14': { reads: 1140, downloads: 690 }, // ماجستير - العوامل المؤثرة (2008)
-    'book-15': { reads: 990, downloads: 595 }  // الموجز في الفكر الإسلامي التربوي (2004)
+    'book-15': { reads: 990, downloads: 595 }, // الموجز في الفكر الإسلامي التربوي (2004)
+    'book-16': { reads: 310, downloads: 0 }    // أصول التربية الإسلامية (2021) - للقراءة فقط
   };
 
   // Specific historical baselines for research papers

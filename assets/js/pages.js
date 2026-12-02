@@ -91,8 +91,8 @@
       '<p class="feature-desc">' + esc(summaryOf(latestBook)) + '</p>' +
       Y.featureMeta(latestBook) +
       '<div class="feature-actions">' +
-      (latestBook.pdf ? '<button class="btn btn-light" type="button" data-action="pdf-book" data-id="' + esc(latestBook.id) + '">' + I.bookOpen + esc(t('readNow')) + '</button>' : '') +
-      (latestBook.pdf ? '<a class="btn btn-ghost btn-download" href="' + esc(latestBook.pdf) + '" download>' + I.download + esc(t('downloadPdf')) + '</a>' : '') +
+      (latestBook.pdf ? '<button class="btn btn-light" type="button" data-action="pdf-book" data-id="' + esc(latestBook.id) + '">' + I.bookOpen + esc(t('readNow')) + '</button>' : (latestBook.read_url ? '<a class="btn btn-light" href="' + esc(latestBook.read_url) + '" target="_blank" rel="noopener" data-action="track-book-read" data-id="' + esc(latestBook.id) + '">' + I.bookOpen + esc(t('readNow')) + '</a>' : '')) +
+      (latestBook.pdf && !latestBook.no_download ? '<a class="btn btn-ghost btn-download" href="' + esc(latestBook.pdf) + '" download>' + I.download + esc(t('downloadPdf')) + '</a>' : '') +
       '<button class="btn btn-ghost" type="button" data-action="open-book" data-id="' + esc(latestBook.id) + '">' + esc(t('details')) + '</button>' +
       '<button class="btn btn-brass" type="button" data-action="cite-book" data-id="' + esc(latestBook.id) + '">' + I.quote + esc(t('cite')) + '</button>' +
       '</div></div></div></div></section>' : '';
@@ -274,7 +274,7 @@
       lead: t('libraryLead'),
       chips: '<span class="chip"><strong>' + Y.BOOKS.length + '</strong> ' + esc(t('booksCount')) + '</span>' +
         '<span class="chip"><strong>' + Y.COLLECTIONS.length + '</strong> ' + (ar() ? 'مجموعات' : 'collections') + '</span>' +
-        '<span class="chip"><strong>' + Y.BOOKS.filter((b) => b.pdf).length + '</strong> PDF</span>'
+        '<span class="chip"><strong>' + Y.BOOKS.filter((b) => b.pdf || b.read_url).length + '</strong> ' + (ar() ? 'متاح للقراءة' : 'readable online') + '</span>'
     }) +
       '<section class="section"><div class="container">' +
       '<div class="toolbar"><div class="filters" role="group" aria-label="' + esc(t('filter')) + '">' + collectionButtons + '</div>' +

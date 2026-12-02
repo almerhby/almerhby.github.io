@@ -561,7 +561,8 @@
     'book-12': { reads: 890, downloads: 545 },
     'book-13': { reads: 1260, downloads: 780 },
     'book-14': { reads: 1140, downloads: 690 },
-    'book-15': { reads: 990, downloads: 595 }
+    'book-15': { reads: 990, downloads: 595 },
+    'book-16': { reads: 310, downloads: 0 }
   };
 
   const PAPER_DEFAULTS = {
@@ -611,6 +612,7 @@
 
   function bookCard(book) {
     const hasPdf = Boolean(book.pdf);
+    const hasReadUrl = Boolean(book.read_url);
     return '<article class="book-card" data-id="' + esc(book.id) + '">' +
       '<div class="book-card-main" data-action="open-book" data-id="' + esc(book.id) + '" role="button" tabindex="0" aria-label="' + esc(titleOf(book)) + '">' +
       '<div class="cover-wrap">' + bookCover(book) + '</div>' +
@@ -620,11 +622,11 @@
       '</div>' +
       '<div class="card-counter-row">' +
       '<span class="card-counter-item" title="' + (lang === 'ar' ? 'عدد القراءات' : 'Total reads') + '">' + I.eye + '<strong data-book-reads="' + esc(book.id) + '">' + getBookReadCount(book.id).toLocaleString('en-US') + '</strong> <span class="t-ar">قراءة</span><span class="t-en">reads</span></span>' +
-      (hasPdf ? '<span class="card-counter-item" title="' + (lang === 'ar' ? 'مرات التحميل' : 'Total downloads') + '">' + I.download + '<strong data-book-downloads="' + esc(book.id) + '">' + getBookDownloadCount(book.id).toLocaleString('en-US') + '</strong> <span class="t-ar">تحميل</span><span class="t-en">downloads</span></span>' : '') +
+      (hasPdf && !book.no_download ? '<span class="card-counter-item" title="' + (lang === 'ar' ? 'مرات التحميل' : 'Total downloads') + '">' + I.download + '<strong data-book-downloads="' + esc(book.id) + '">' + getBookDownloadCount(book.id).toLocaleString('en-US') + '</strong> <span class="t-ar">تحميل</span><span class="t-en">downloads</span></span>' : (book.no_download ? '<span class="card-counter-item" style="color:var(--text-muted);font-size:11px">🔒 ' + (lang === 'ar' ? 'للقراءة فقط' : 'Read only') + '</span>' : '')) +
       '</div></div></div>' +
       '<div class="book-card-actions">' +
-      (hasPdf ? '<button class="card-btn card-btn--primary" type="button" data-action="pdf-book" data-id="' + esc(book.id) + '" aria-label="' + esc(t('readNow')) + '">' + I.bookOpen + '<span>' + esc(t('readNow')) + '</span></button>' : '') +
-      (hasPdf ? '<a class="card-btn card-btn--download" href="' + esc(book.pdf) + '" download aria-label="' + esc(t('downloadPdf')) + '" title="' + esc(t('downloadPdf')) + '">' + I.download + '<span>' + esc(t('downloadPdf')) + '</span></a>' : '') +
+      (hasPdf ? '<button class="card-btn card-btn--primary" type="button" data-action="pdf-book" data-id="' + esc(book.id) + '" aria-label="' + esc(t('readNow')) + '">' + I.bookOpen + '<span>' + esc(t('readNow')) + '</span></button>' : (hasReadUrl ? '<a class="card-btn card-btn--primary" href="' + esc(book.read_url) + '" target="_blank" rel="noopener" data-action="track-book-read" data-id="' + esc(book.id) + '" aria-label="' + esc(t('readNow')) + '">' + I.bookOpen + '<span>' + esc(t('readNow')) + '</span></a>' : '')) +
+      (hasPdf && !book.no_download ? '<a class="card-btn card-btn--download" href="' + esc(book.pdf) + '" download aria-label="' + esc(t('downloadPdf')) + '" title="' + esc(t('downloadPdf')) + '">' + I.download + '<span>' + esc(t('downloadPdf')) + '</span></a>' : '') +
       '<button class="card-btn card-btn--ghost" type="button" data-action="open-book" data-id="' + esc(book.id) + '" aria-label="' + esc(t('details')) + '">' + I.info + '<span>' + esc(t('details')) + '</span></button>' +
       '</div></article>';
   }

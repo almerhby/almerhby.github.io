@@ -223,6 +223,11 @@
       '<button class="icon-btn" type="button" data-action="pdf-fullscreen" aria-label="' + esc(t('fullscreen')) + '" title="' + esc(t('fullscreen')) + '">' + I.maximize + '</button>' +
       '<button class="icon-btn modal-close-btn" type="button" data-action="close-dialog" aria-label="' + esc(t('close')) + '" title="' + esc(t('close')) + '">' + I.close + '</button>' +
       '</div></div>' +
+      '<div id="pdfNoticeBanner" style="display:none;padding:10px 18px;background:var(--card-bg,#fff9e6);border-bottom:1px solid var(--border,#e0c57a);align-items:center;justify-content:space-between;gap:12px;font-size:13px;line-height:1.6;flex-wrap:wrap">' +
+      '<div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px">🔒</span><span><strong style="color:var(--accent-brass,#996515)">' + (ar() ? 'حقوق الطبع محفوظة:' : 'Copyright Reserved:') + '</strong> ' +
+      (ar() ? 'هذا الكتاب متاح للمطالعة المباشرة من الموقع فقط وغير متاح للتحميل التزاماً بحقوق الناشر (جامعة القرآن الكريم والعلوم الإسلامية).' : 'This book is available for online reading only. Direct download is disabled due to publisher copyright.') + '</span></div>' +
+      '<a id="pdfNoticeLink" href="" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="white-space:nowrap;font-size:12px;text-decoration:none">' + I.external + (ar() ? 'اقتناء نسخة ورقية' : 'Order Print Copy') + '</a>' +
+      '</div>' +
       '<nav class="pdf-mode-nav" aria-label="' + esc(t('readerEngine')) + '">' +
       '<div class="pdf-mode-tabs" role="tablist">' +
       '<button class="pdf-mode-tab active" type="button" role="tab" data-action="pdf-mode" data-mode="builtin" aria-selected="true"><span class="tab-badge">1</span><span>' + esc(t('modeBuiltin')) + '</span></button>' +
@@ -398,7 +403,10 @@
     if (!book) return;
     const chapters = Array.isArray(book.chapters) ? book.chapters : [];
     const links = [];
-    if (book.external_url) links.push('<a href="' + esc(book.external_url) + '" target="_blank" rel="noopener">' + I.external + 'فولابوك / Foulabook</a>');
+    if (book.read_url) links.push('<a href="' + esc(book.read_url) + '" target="_blank" rel="noopener" data-action="track-book-read" data-id="' + esc(book.id) + '">' + I.bookOpen + (ar() ? 'رابط المعاينة والقراءة المباشرة (FlipHTML5)' : 'Online Preview & Reader (FlipHTML5)') + '</a>');
+    if (book.store_url) links.push('<a href="' + esc(book.store_url) + '" target="_blank" rel="noopener">' + I.external + (ar() ? 'متجر بوك ستور اليمن (اقتناء الكتاب)' : 'Yemen Bookstore (Order Copy)') + '</a>');
+    if (book.publisher_url) links.push('<a href="' + esc(book.publisher_url) + '" target="_blank" rel="noopener">' + I.external + (ar() ? 'موقع جامعة القرآن الكريم والعلوم الإسلامية' : 'University Website') + '</a>');
+    if (book.external_url && !book.store_url) links.push('<a href="' + esc(book.external_url) + '" target="_blank" rel="noopener">' + I.external + 'فولابوك / Foulabook</a>');
     if (book.noor_url) links.push('<a href="' + esc(book.noor_url) + '" target="_blank" rel="noopener">' + I.bookOpen + 'نور / Noor</a>');
     const body =
       '<div class="book-modal-grid"><div class="book-modal-cover">' + Y.bookCover(book, true) + '</div>' +
@@ -410,13 +418,15 @@
       '<span class="chip">' + esc(collectionLabel(book.cat)) + '</span>' +
       '<span class="chip">' + esc(publisherOf(book)) + '</span>' +
       '<span class="chip chip--counter" title="' + (Y.lang === 'ar' ? 'عدد القراءات' : 'Total reads') + '">' + I.eye + '<strong id="bookReadCount">' + ((window.YAHYA_COUNTER && window.YAHYA_COUNTER.getBookStats(book.id).reads) || 0).toLocaleString('en-US') + '</strong> <span class="t-ar">قراءة</span><span class="t-en">reads</span></span>' +
-      (book.pdf ? '<span class="chip chip--counter" title="' + (Y.lang === 'ar' ? 'عدد مرات التحميل' : 'Total downloads') + '">' + I.download + '<strong id="bookDownloadCount">' + ((window.YAHYA_COUNTER && window.YAHYA_COUNTER.getBookStats(book.id).downloads) || 0).toLocaleString('en-US') + '</strong> <span class="t-ar">تحميل</span><span class="t-en">downloads</span></span>' : '') + '</div>' +
+      (book.pdf && !book.no_download ? '<span class="chip chip--counter" title="' + (Y.lang === 'ar' ? 'عدد مرات التحميل' : 'Total downloads') + '">' + I.download + '<strong id="bookDownloadCount">' + ((window.YAHYA_COUNTER && window.YAHYA_COUNTER.getBookStats(book.id).downloads) || 0).toLocaleString('en-US') + '</strong> <span class="t-ar">تحميل</span><span class="t-en">downloads</span></span>' : (book.no_download ? '<span class="chip" style="background:#fff3cd;color:#856404;border-color:#ffeeba">🔒 ' + (ar() ? 'متاح للمعاينة والقراءة فقط (حقوق النشر محفوظة)' : 'Online Preview & Read-only') + '</span>' : '')) + '</div>' +
       '<div class="modal-actions">' +
-      (book.pdf ? '<button class="btn btn-primary" type="button" data-action="pdf-book" data-id="' + esc(book.id) + '">' + I.bookOpen + esc(t('readNow')) + '</button>' : '') +
+      (book.pdf ? '<button class="btn btn-primary" type="button" data-action="pdf-book" data-id="' + esc(book.id) + '">' + I.bookOpen + esc(t('readNow')) + '</button>' : (book.read_url ? '<a class="btn btn-primary" href="' + esc(book.read_url) + '" target="_blank" rel="noopener" data-action="track-book-read" data-id="' + esc(book.id) + '">' + I.bookOpen + (ar() ? 'معاينة وقراءة الكتاب' : esc(t('readNow'))) + '</a>' : '')) +
       '<button class="btn btn-ghost" type="button" data-action="cite-book" data-id="' + esc(book.id) + '">' + I.quote + esc(t('cite')) + '</button>' +
       '<button class="btn btn-ghost" type="button" data-action="share-book" data-id="' + esc(book.id) + '">' + I.share + esc(t('share')) + '</button>' +
-      (book.pdf ? '<a class="btn btn-ghost" href="' + esc(book.pdf) + '" download data-download-book="' + esc(book.id) + '">' + I.download + esc(t('downloadPdf')) + '</a>' : '') +
+      (book.pdf && !book.no_download ? '<a class="btn btn-ghost" href="' + esc(book.pdf) + '" download data-download-book="' + esc(book.id) + '">' + I.download + esc(t('downloadPdf')) + '</a>' : '') +
+      (book.store_url ? '<a class="btn btn-brass" href="' + esc(book.store_url) + '" target="_blank" rel="noopener">' + I.external + (ar() ? 'اقتناء نسخة ورقية' : 'Order Print Copy') + '</a>' : '') +
       '</div>' +
+      (book.no_download ? '<div style="margin:14px 0;padding:12px 16px;background:var(--card-bg, #fff9e6);border-right:4px solid var(--accent-brass, #d4af37);border-radius:8px;font-size:14px;line-height:1.7"><strong style="color:var(--accent-brass, #996515)">⚠️ حقوق الطبع محفوظة:</strong> ' + (ar() ? 'هذا الكتاب متاح للمعاينة والقراءة المباشرة فقط عبر رابط القراءة المرفق، وغير متاح للتحميل أو التنزيل التزاماً بحقوق الطبع والنشر الخاصة بالجهة الناشرة (جامعة القرآن الكريم والعلوم الإسلامية). لمن يرغب باقتناء نسخة ورقية معتمدة يمكنه طلبها عبر متجر بوك ستور اليمن أو التواصل المباشر مع الجامعة.' : 'This book is available for online preview and reading only via the attached reader link. Direct download is disabled due to publisher copyright.') + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' + (book.read_url ? '<a href="' + esc(book.read_url) + '" target="_blank" rel="noopener" data-action="track-book-read" data-id="' + esc(book.id) + '" class="btn btn-sm btn-primary" style="display:inline-flex;align-items:center;gap:6px">' + I.bookOpen + (ar() ? 'معاينة وقراءة الكتاب (للقراءة فقط)' : 'Preview & Read Online') + '</a>' : '') + (book.store_url ? '<a href="' + esc(book.store_url) + '" target="_blank" rel="noopener" class="btn btn-sm btn-brass" style="display:inline-flex;align-items:center;gap:6px">' + I.external + (ar() ? 'رابط اقتناء الكتاب (متجر بوك ستور اليمن)' : 'Acquire Book (Yemen Bookstore)') + '</a>' : '') + (book.publisher_url ? '<a href="' + esc(book.publisher_url) + '" target="_blank" rel="noopener" class="btn btn-sm btn-ghost" style="display:inline-flex;align-items:center;gap:6px">' + I.external + (ar() ? 'موقع الجامعة الناشرة' : 'Publisher Website') + '</a>' : '') + '</div></div>' : '') +
       (book.id === 'book-05' ? '<div style="margin:14px 0;padding:12px 16px;background:var(--green-soft);border-right:4px solid var(--green);border-radius:8px;font-size:14px;line-height:1.7"><strong style="color:var(--green)">📌 تنبيه للقراء:</strong> هذا الكتاب متاح بالكامل (394 صفحة) عبر عارض القراءة المباشر بالموقع أو عبر تحميل ملف الـ PDF كاملاً. إذا كنت تتصفح عبر موقع (نور للكتب) فإن المنصة تقتصر على عينة معاينة لأول 20 صفحة فقط، لذا يُرجى استخدام زر <strong>(اقرأ الآن)</strong> أدناه للمطالعة الكاملة.</div>' : '') +
       '<div class="modal-section"><h3>' + esc(t('summary')) + '</h3><p>' + esc(summaryOf(book)) + '</p></div>' +
       (chapters.length ? '<div class="modal-section"><h3>' + esc(t('contents')) + '</h3><div class="chapter-list">' +
@@ -607,19 +617,52 @@
     document.getElementById('pdfTitle').textContent = pdfState.title;
     document.getElementById('pdfMeta').textContent = pdfState.meta;
 
+    const isNoDownload = Boolean(item && item.no_download);
+
     const download = document.getElementById('pdfDownload');
-    download.href = url;
-    const filename = url.split('/').pop() || 'document.pdf';
-    download.setAttribute('download', filename);
+    if (download) {
+      download.style.display = isNoDownload ? 'none' : '';
+      if (!isNoDownload) {
+        download.href = url;
+        const filename = url.split('/').pop() || 'document.pdf';
+        download.setAttribute('download', filename);
+      } else {
+        download.removeAttribute('href');
+      }
+    }
 
     const open = document.getElementById('pdfOpen');
-    open.href = url;
+    if (open) {
+      open.style.display = isNoDownload ? 'none' : '';
+      if (!isNoDownload) {
+        open.href = url;
+      } else {
+        open.removeAttribute('href');
+      }
+    }
+
+    const noticeBanner = document.getElementById('pdfNoticeBanner');
+    if (noticeBanner) {
+      if (isNoDownload) {
+        noticeBanner.style.display = 'flex';
+        const noticeLink = document.getElementById('pdfNoticeLink');
+        if (noticeLink && item && item.store_url) {
+          noticeLink.href = item.store_url;
+          noticeLink.style.display = 'inline-flex';
+        } else if (noticeLink) {
+          noticeLink.style.display = 'none';
+        }
+      } else {
+        noticeBanner.style.display = 'none';
+      }
+    }
 
     // Apply default warm sepia theme
     const container = document.getElementById('pdfCanvasContainer');
     if (container) {
       container.classList.remove('theme-night');
       container.classList.add('theme-sepia');
+      container.oncontextmenu = isNoDownload ? function(e) { e.preventDefault(); return false; } : null;
     }
     const themeIcon = document.getElementById('readerThemeIcon');
     const themeLbl = document.getElementById('readerThemeLabel');
@@ -712,7 +755,9 @@
 
   function loadNativeViewer() {
     const frame = document.getElementById('pdfFrame');
-    frame.src = encodeURI(pdfState.url) + '#toolbar=1&navpanes=1&view=FitH';
+    const isNoDownload = Boolean(pdfState.item && pdfState.item.no_download);
+    const params = isNoDownload ? '#toolbar=0&navpanes=1&view=FitH' : '#toolbar=1&navpanes=1&view=FitH';
+    frame.src = encodeURI(pdfState.url) + params;
   }
 
   function loadBuiltinPdf() {
@@ -1900,6 +1945,13 @@
         event.preventDefault();
         openBookPdf(el.dataset.id);
         break;
+      case 'track-book-read': {
+        const b = Y.BOOKS.find((item) => item.id === el.dataset.id);
+        if (b && window.YAHYA_COUNTER) {
+          window.YAHYA_COUNTER.trackBookRead(b.id, titleOf(b));
+        }
+        break;
+      }
       case 'pdf-paper':
         event.preventDefault();
         openPaperPdf(el.dataset.id);

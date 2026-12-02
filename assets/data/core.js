@@ -24,8 +24,8 @@
                     "noor":  "https://www.noor-book.com/%D9%83%D8%AA%D8%A8-%D8%AF-%D9%8A%D8%AD%D9%8A%D9%89-%D8%A7%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D9%85%D8%B1%D9%87%D8%A8%D9%8A-pdf",
                     "foulabook":  "https://foulabook.com/ar/author/%D8%AF.-%D9%8A%D8%AD%D9%89-%D8%A3%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D9%85%D8%B1%D9%87%D8%A8%D9%8A",
                     "youtube":  "https://www.youtube.com/watch?v=UrAJ7FA_CMs",
-                    "bio_ar":  "أكاديمي وباحث متخصص في أصول التربية والسياسات التربوية، يمتلك مسيرة مهنية وأكاديمية تمتد لأكثر من خمسة وثلاثين عاماً في التدريس العام والجامعي لمرحلتي البكالوريوس والدراسات العليا (تمهيدي الماجستير)، والإدارة الجامعية القيادية (رئاسة الكنترول، القبول والتسجيل، شؤون الطلاب، والوسائل التعليمية)، وتوصيف المقررات وتجويد التعليم الجامعي والعام. حاصل على درجة الدكتوراه في أصول التربية (السياسات التربوية) باللغة الإنجليزية عام 2016م، وأثمر إنتاجه العلمي عن تأليف (10) كتب منهجية وفكرية وتربوية، ونشر (9) أبحاث علمية محكمة في مجلات ومؤتمرات دولية وإقليمية في المملكة العربية السعودية وألمانيا والهند واليمن، إلى جانب (6) أبحاث ومؤلفات قيد النشر والتحكيم.",
-                    "bio_en":  "An academic and researcher specializing in educational foundations and educational policy, with a distinguished professional and academic career spanning over 35 years across public and university education (undergraduate and Master\u0027s preparatory levels), academic leadership (Examination Control, Admissions \u0026 Registration, Student Affairs, Educational Media), curriculum specification and quality enhancement. He holds a PhD in Educational Foundations (Educational Policy) in English (2016), has authored 10 scholarly, intellectual and pedagogical books, and published 9 peer-reviewed research papers in international and regional journals and conferences across Saudi Arabia, Germany, India and Yemen, alongside 6 works in press and under review.",
+                    "bio_ar":  "أكاديمي وباحث متخصص في أصول التربية والسياسات التربوية، يمتلك مسيرة مهنية وأكاديمية تمتد لأكثر من خمسة وثلاثين عاماً في التدريس العام والجامعي لمرحلتي البكالوريوس والدراسات العليا (تمهيدي الماجستير)، والإدارة الجامعية القيادية (رئاسة الكنترول، القبول والتسجيل، شؤون الطلاب، والوسائل التعليمية)، وتوصيف المقررات وتجويد التعليم الجامعي والعام. حاصل على درجة الدكتوراه في أصول التربية (السياسات التربوية) باللغة الإنجليزية عام 2016م، وأثمر إنتاجه العلمي عن تأليف (11) كتب منهجية وفكرية وتربوية، ونشر (9) أبحاث علمية محكمة في مجلات ومؤتمرات دولية وإقليمية في المملكة العربية السعودية وألمانيا والهند واليمن، إلى جانب (6) أبحاث ومؤلفات قيد النشر والتحكيم.",
+                    "bio_en":  "An academic and researcher specializing in educational foundations and educational policy, with a distinguished professional and academic career spanning over 35 years across public and university education (undergraduate and Master\u0027s preparatory levels), academic leadership (Examination Control, Admissions \u0026 Registration, Student Affairs, Educational Media), curriculum specification and quality enhancement. He holds a PhD in Educational Foundations (Educational Policy) in English (2016), has authored 11 scholarly, intellectual and pedagogical books, and published 9 peer-reviewed research papers in international and regional journals and conferences across Saudi Arabia, Germany, India and Yemen, alongside 6 works in press and under review.",
                     "interests_ar":  [
                                          "السياسات التربوية والتخطيط التعليمي",
                                          "تربية المواطنة ومنظومة القيم",
@@ -515,6 +515,82 @@
                                    ],
                       "external_url":  "",
                       "noor_url":  ""
+                  },
+                  {
+                      "id":  "book-16",
+                      "year":  2021,
+                      "pages":  302,
+                      "cat":  "thought",
+                      "typ":  "book",
+                      "title_ar":  "أصول التربية الإسلامية",
+                      "title_en":  "Foundations of Islamic Education",
+                      "sub_ar":  "مقرر جامعي محكّم — جامعة القرآن الكريم والعلوم الإسلامية",
+                      "sub_en":  "Peer-Reviewed University Textbook — University of the Holy Quran \u0026 Islamic Sciences",
+                      "pub_ar":  "جامعة القرآن الكريم والعلوم الإسلامية (اليمن)",
+                      "pub_en":  "University of the Holy Quran and Islamic Sciences (Yemen)",
+                      "c1":  "#133e36",
+                      "c2":  "#286b5c",
+                      "accent":  "#d4af37",
+                      "summary_ar":  "كتاب جامعي منهجي محكّم من تأليف الدكتور يحيى أحمد المرهبي، وتحكيم أ.م.د/ محمد سرحان المحمودي، وإشراف لجنة المناهج وتأليف الكتاب الجامعي بجامعة القرآن الكريم والعلوم الإسلامية (1443هـ - 2021م). يقدم الكتاب تأصيلاً علمياً رصيناً وشاملاً لأصول التربية الإسلامية في اثنتي عشرة وحدة دراسية تغطي المفهوم والخصائص والمصادر، والقيم العليا (التوحيد والتزكية والعمران)، وشبكة علاقات الإنسان، والأصول العقدية والعبادية والتشريعية والاجتماعية والنفسية، ونظرية المعرفة، والأساليب والوسائط التربوية، وقضايا الذات والآخر، وتحديات العولمة المعاصرة وسبل مواجهتها.\n\n⚠️ تنبيه حقوق الطبع: حقوق الطبع والنشر محفوظة لجامعة القرآن الكريم والعلوم الإسلامية، والكتاب متاح للمعاينة والقراءة المباشرة فقط عبر رابط القراءة المرفق دون إمكانية التحميل أو التنزيل، ويمكن للراغبين باقتناء نسخة ورقية معتمدة التواصل مع الجامعة أو طلبها مباشرة عبر متجر بوك ستور اليمن.",
+                      "summary_en":  "A comprehensive peer-reviewed university textbook authored by Dr. Yahya Ahmed Al-Marhabi, scientifically reviewed by Assoc. Prof. Dr. Mohammad Sarhan Al-Mahmoudi, and published under the supervision of the University Textbook Committee at the University of the Holy Quran and Islamic Sciences (2021). Spanning 12 detailed units and 302 pages, the book covers foundations, sources, supreme values (Tawhid, Tazkiyah, Umran), human relational dimensions, epistemological theory, educational methods and agents, and contemporary global challenges.\n\n⚠️ Copyright Notice: Available exclusively for online preview and reading via the attached reader link. Downloading is disabled in accordance with institutional copyrights.",
+                      "pdf":  "",
+                      "read_url":  "https://online.fliphtml5.com/almerhbi/qkwd/#p=10",
+                      "cover":  "assets/images/covers/book-16.jpg",
+                      "no_download":  true,
+                      "external_url":  "",
+                      "store_url":  "https://yemenibookstore.com/product/%d8%a7%d8%b5%d9%88%d9%84-%d8%a7%d9%84%d8%aa%d8%b1%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d8%b3%d9%84%d8%a7%d9%85%d9%8a%d8%a9-%d8%af-%d9%8a%d8%ad%d9%8a-%d8%a7%d8%ad%d9%85%d8%af-%d8%a7%d9%84%d9%85%d8%b1/",
+                      "publisher_url":  "https://www.uqs-ye.info",
+                      "noor_url":  "",
+                      "chapters":  [
+                                       {
+                                           "title_ar":  "الوحدة الأولى: أصول التربية الإسلامية (معناها – خصائصها – أهدافها)",
+                                           "text_ar":  "تتناول مفهوم أصول التربية الإسلامية لغةً واصطلاحاً، وخصائصها من ربانية وشمول وتوازن وثبات وواقعية وتكامل العقل والعقيدة، والأهداف العامة للتربية الإسلامية."
+                                       },
+                                       {
+                                           "title_ar":  "الوحدة الثانية: مصادر التربية الإسلامية",
+                                           "text_ar":  "دراسة تفصيلية للمصادر الأصلية للتربية الإسلامية: القرآن الكريم وأساليبه وإعجازه، والسنة النبوية الشريفة وعلاقتها بالقرآن، والاجتهاد ونقد التراث الحضاري وتوظيفه."
+                                       },
+                                       {
+                                           "title_ar":  "الوحدة الثالثة: القيم العليا في التربية الإسلامية (التوحيد – التزكية – العُمران)",
+                                           "text_ar":  "بحث منظومة القيم العليا الثلاث: التوحيد ومقامه ومضامينه، والتزكية وكيفية تزكية النفس، والعمران البشري والمادي والمعنوي وعلاقته بالخلافة والعلم."
+                                       },
+                                       {
+                                           "title_ar":  "الوحدة الرابعة: علاقات إنسان التربية الإسلامية",
+                                           "text_ar":  "تحديد شبكة العلاقات الإنسانية في الرؤية الإسلامية: علاقة الإنسان بخالقه (عبودية)، وبأخيه الإنسان (عدل وإحسان)، وبالكون (تسخير)، وبالدنيا (ابتلاء)، وبالآخرة (مسؤولية وجزاء)."
+                                       },
+                                       {
+                                           "title_ar":  "الوحدة الخامسة: أصول التربية الإسلامية (الأصل العقدي – الأصل العبادي)",
+                                           "text_ar":  "بيان محورية العقيدة الإسلامية وفطريتها وأثرها وسلطانها السلوكي، وتنوع العبادات بمفهومها الواسع وثمراتها التربوية في بناء الشخصية السوية."
+                                       },
+                                       {
+                                           "title_ar":  "الوحدة السادسة: أصول التربية الإسلامية (الأصل التشريعي – الاجتماعي – النفسي)",
+                                           "text_ar":  "مقاصد التشريع وشموليته، وتصور التربية الإسلامية للفردية والجماعية والمجتمع، والأصل النفسي من حيث فطرة النفس وحالاتها وشروط تغييرها وتزكيتها."
+                                       },
+                                       {
+                                           "title_ar":  "الوحدة السابعة: القيم في حياة إنسان التربية الإسلامية",
+                                           "text_ar":  "مفهوم القيم وأنواعها ومجالاتها ومكانتها وخصائصها، ومعايير التحقق الكامل بالقيم الإسلامية وطرق تعليمها وتنميتها في السلوك الفردي والمجتمعي."
+                                       },
+                                       {
+                                           "title_ar":  "الوحدة الثامنة: نظرية المعرفة في التربية الإسلامية",
+                                           "text_ar":  "تعريف نظرية المعرفة وطبيعتها ومصادرها (الوحي، العقل، الحواس)، وتكامل مصادر المعرفة وميادينها في ضوء القرآن الكريم."
+                                       },
+                                       {
+                                           "title_ar":  "الوحدة التاسعة: أساليب التربية الإسلامية",
+                                           "text_ar":  "استعراض الأساليب النبوية والقرآنية في التربية: القدوة، والقصة، والحوار، والتوجيه والإرشاد، والترغيب والترهيب، وضرب الأمثال، وأسلوب السؤال."
+                                       },
+                                       {
+                                           "title_ar":  "الوحدة العاشرة: وسائط التربية الإسلامية",
+                                           "text_ar":  "الأدوار التربوية للمؤسسات: الأسرة، والمدرسة، والمسجد، ووسائط الاتصال والإعلام وتأثيراتها المعاصرة وكيفية توجيهها."
+                                       },
+                                       {
+                                           "title_ar":  "الوحدة الحادية عشرة: الذات والعلاقة بالآخر في فلسفة التربية الإسلامية",
+                                           "text_ar":  "سنة الله في الاختلاف، والذات التي نسعى لبنائها، ونحن والآخر، وضوابط العلاقة بالآخر والثابت والمتغير فيها وكيفية الاستفادة الراشدة من خبرات الآخرين."
+                                       },
+                                       {
+                                           "title_ar":  "الوحدة الثانية عشرة: التربية الإسلامية والعولمة (الخطورة – التحديات – طرق المواجهة)",
+                                           "text_ar":  "مفهوم العولمة وعلاقتها بالعالمية والعلمانية، أبعادها الإعلامية والاقتصادية والثقافية، التحديات التربوية المعاصرة، وموقف التربية الإسلامية واستراتيجيات المواجهة."
+                                       }
+                                   ]
                   }
               ],
     "papers":  [
@@ -1179,9 +1255,9 @@
                      }
                  ],
     "stats":  {
-                  "books":  15,
+                  "books":  16,
                   "papers":  13,
-                  "articles": 122,
+                  "articles":  122,
                   "years":  "35+",
                   "series":  50,
                   "pieces":  166
