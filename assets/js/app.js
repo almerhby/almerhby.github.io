@@ -216,7 +216,14 @@
       flipFit: 'ملاءمة الشاشة',
       spreadTwo: 'صفحتان',
       spreadOne: 'صفحة واحدة',
-      realisticBook: 'عرض الكتاب الواقعي 3D'
+      realisticBook: 'عرض الكتاب الواقعي 3D',
+      flipFirst: 'الصفحة الأولى',
+      flipLast: 'الصفحة الأخيرة',
+      flipThumbs: 'معرض الصفحات',
+      flipAuto: 'تقليب تلقائي',
+      flipAutoStop: 'إيقاف التلقائي',
+      flipBg: 'الخلفية',
+      flipHintCurl: 'اسحب أي زاوية لتقليب الصفحة أو انقر للتنقل'
     },
     en: {
       skip: 'Skip to content',
@@ -304,7 +311,14 @@
       flipFit: 'Fit Screen',
       spreadTwo: 'Two pages',
       spreadOne: 'Single page',
-      realisticBook: 'Realistic 3D Book'
+      realisticBook: 'Realistic 3D Book',
+      flipFirst: 'First Page',
+      flipLast: 'Last Page',
+      flipThumbs: 'Thumbnails',
+      flipAuto: 'Auto Flip',
+      flipAutoStop: 'Pause',
+      flipBg: 'Backdrop',
+      flipHintCurl: 'Drag any corner or click to flip pages'
     }
   };
 

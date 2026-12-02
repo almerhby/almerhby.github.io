@@ -1,43 +1,3 @@
-
-  /* ============================================================
-     Public Cloud Counter Engine (Option 2)
-     ============================================================ */
-  async function publicApiIncrement(key) {
-    if (!CONFIG.publicApiBase) return null;
-    const url = CONFIG.publicApiBase + '/hit/' + encodeURIComponent(CONFIG.namespace) + '/' + encodeURIComponent(key);
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3500);
-      const res = await fetch(url, { signal: controller.signal });
-      clearTimeout(timeoutId);
-      if (res.ok) {
-        const data = await res.json();
-        return typeof data.value === 'number' ? data.value : null;
-      }
-    } catch (e) {
-      /* offline or network error */
-    }
-    return null;
-  }
-
-  async function publicApiGet(key) {
-    if (!CONFIG.publicApiBase) return null;
-    const url = CONFIG.publicApiBase + '/get/' + encodeURIComponent(CONFIG.namespace) + '/' + encodeURIComponent(key);
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3500);
-      const res = await fetch(url, { signal: controller.signal });
-      clearTimeout(timeoutId);
-      if (res.ok) {
-        const data = await res.json();
-        return typeof data.value === 'number' ? data.value : null;
-      }
-    } catch (e) {
-      /* offline */
-    }
-    return null;
-  }
-
 /* ============================================================
    Analytics & Live Counters Module
    Dr. Yahya Ahmed Al-Marhabi Digital Library & Academic Portfolio
@@ -77,6 +37,45 @@
     basePaperDownloads: 130,
     baseArticleReads: 140
   };
+
+  /* ============================================================
+     Public Cloud Counter Engine (Option 2)
+     ============================================================ */
+  async function publicApiIncrement(key) {
+    if (!CONFIG.publicApiBase) return null;
+    const url = CONFIG.publicApiBase + '/hit/' + encodeURIComponent(CONFIG.namespace) + '/' + encodeURIComponent(key);
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3500);
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeoutId);
+      if (res.ok) {
+        const data = await res.json();
+        return typeof data.value === 'number' ? data.value : null;
+      }
+    } catch (e) {
+      /* offline or network error */
+    }
+    return null;
+  }
+
+  async function publicApiGet(key) {
+    if (!CONFIG.publicApiBase) return null;
+    const url = CONFIG.publicApiBase + '/get/' + encodeURIComponent(CONFIG.namespace) + '/' + encodeURIComponent(key);
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3500);
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeoutId);
+      if (res.ok) {
+        const data = await res.json();
+        return typeof data.value === 'number' ? data.value : null;
+      }
+    } catch (e) {
+      /* offline */
+    }
+    return null;
+  }
 
   // Specific historical baselines for books based on publication date
   const BOOK_BASELINES = {

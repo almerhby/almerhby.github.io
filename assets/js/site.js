@@ -265,62 +265,99 @@
       '<span class="sound-icon">' + I.volume + '</span>' +
       '<span id="flipbookSoundLabel">' + esc(t('soundOn')) + '</span>' +
       '</button>' +
-      '<button id="flipWidthBtn" class="pdf-pill-btn flip-width-btn" type="button" data-action="toggle-flip-width" title="' + esc(t('flipWidth') || 'تكبير العرض') + '">' +
-      '<span>↔️</span>' +
-      '<span id="flipWidthLabel">' + esc(t('flipWidth') || 'تكبير العرض') + '</span>' +
-      '</button>' +
-      '<button id="flipSpreadBtn" class="pdf-pill-btn flip-spread-btn" type="button" data-action="toggle-flip-spread" title="' + esc(t('spreadTwo') || 'صفحتان') + '">' +
+      '<button id="flipSpreadBtn" class="pdf-pill-btn flip-spread-btn" type="button" data-action="toggle-flip-spread" title="' + esc(t('spreadTwo')) + '">' +
       '<span id="flipSpreadIcon">📖</span>' +
-      '<span id="flipSpreadLabel">' + esc(t('spreadTwo') || 'صفحتان') + '</span>' +
+      '<span id="flipSpreadLabel">' + esc(t('spreadTwo')) + '</span>' +
       '</button>' +
-      '<span class="flipbook-hint-chip">💡 ' + (ar() ? 'انقر على الصفحة أو الأسهم للتقليب' : 'Click page or arrows to turn') + '</span>' +
+      '<button id="flipThumbsBtn" class="pdf-pill-btn flip-thumbs-btn" type="button" data-action="toggle-flip-thumbs" title="' + esc(t('flipThumbs')) + '">' +
+      '<span>🗂️</span>' +
+      '<span id="flipThumbsLabel">' + esc(t('flipThumbs')) + '</span>' +
+      '</button>' +
+      '<button id="flipAutoBtn" class="pdf-pill-btn flip-auto-btn" type="button" data-action="toggle-flip-auto" title="' + esc(t('flipAuto')) + '">' +
+      '<span id="flipAutoIcon">▶</span>' +
+      '<span id="flipAutoLabel">' + esc(t('flipAuto')) + '</span>' +
+      '</button>' +
+      '<button id="flipBgBtn" class="pdf-pill-btn flip-bg-btn" type="button" data-action="cycle-flip-bg" title="' + esc(t('flipBg')) + '">' +
+      '<span id="flipBgIcon">🪵</span>' +
+      '<span id="flipBgLabel">' + (ar() ? 'خشبي' : 'Wood') + '</span>' +
+      '</button>' +
       '</div>' +
       '<div class="pdf-subgroup">' +
+      '<div class="flip-zoom-controls">' +
+      '<button class="pdf-icon-tool" type="button" data-action="flip-zoom-out" aria-label="' + esc(t('zoomOut')) + '" title="' + esc(t('zoomOut')) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>' +
+      '<button id="flipZoomResetBtn" class="pdf-pill-btn flip-zoom-pill" type="button" data-action="flip-zoom-reset" title="100%"><span id="flipZoomLabel">100%</span></button>' +
+      '<button class="pdf-icon-tool" type="button" data-action="flip-zoom-in" aria-label="' + esc(t('zoomIn')) + '" title="' + esc(t('zoomIn')) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>' +
+      '<button id="flipWidthBtn" class="pdf-pill-btn flip-width-btn" type="button" data-action="toggle-flip-width" title="' + esc(t('flipWidth')) + '">' +
+      '<span>↔️</span>' +
+      '<span id="flipWidthLabel">' + esc(t('flipWidth')) + '</span>' +
+      '</button>' +
+      '</div>' +
       '<div class="pdf-page-jump">' +
       '<span class="pdf-page-lbl">' + esc(t('pageLabel')) + '</span>' +
       '<input id="flipbookPageInput" type="number" min="1" max="1" value="1" aria-label="' + esc(t('pageLabel')) + '">' +
       '<span class="pdf-page-of">' + esc(t('pageOf')) + ' <strong id="flipbookTotalPages">1</strong></span>' +
       '</div></div></div>' +
-      '<div id="flipbookStage" class="flipbook-stage" tabindex="0">' +
+      '<div class="flipbook-workspace">' +
+      '<aside id="flipThumbsDrawer" class="flip-thumbs-drawer" aria-hidden="true">' +
+      '<div class="flip-thumbs-head">' +
+      '<span>' + esc(t('flipThumbs')) + '</span>' +
+      '<button class="icon-btn flip-thumbs-close" type="button" data-action="toggle-flip-thumbs" aria-label="' + esc(t('close')) + '">' + I.close + '</button>' +
+      '</div>' +
+      '<div id="flipThumbsGrid" class="flip-thumbs-grid"></div>' +
+      '</aside>' +
+      '<div id="flipbookStage" class="flipbook-stage bg-wood" tabindex="0">' +
       '<div class="flipbook-desk">' +
-      '<div id="flipbookBook" class="flipbook-book" data-dir="' + (ar() ? 'rtl' : 'ltr') + '">' +
-      '<div class="flipbook-spine"></div>' +
-      '<div class="flipbook-page-wrapper page-left" data-action="flip-click-left" title="' + esc(t('flipNext')) + ' (' + (ar() ? 'تقليب لليسار' : 'Turn left') + ')">' +
-      '<div class="flipbook-page-inner">' +
-      '<canvas id="flipCanvasLeft" class="flip-canvas" dir="ltr" style="direction:ltr;"></canvas>' +
-      '<div id="flipPageNumLeft" class="flip-page-number"></div>' +
+      '<div id="flipbookBook" class="flipbook-book" dir="ltr" style="direction:ltr;">' +
+      '<div id="flipStackLeft" class="flipbook-stack-edge stack-left"></div>' +
+      '<div id="flipPagesSurface" class="flip-pages-surface">' +
+      '<div id="flipSpine" class="flipbook-spine"></div>' +
+      '<div id="flipSlotLeft" class="flipbook-page-wrapper slot-left">' +
+      '<div class="flipbook-page-inner"><canvas id="flipCanvasLeft" class="flip-canvas" dir="ltr" style="direction:ltr;"></canvas></div>' +
+      '<div class="flip-gutter-shadow gutter-left"></div>' +
+      '<div class="flip-corner-badge corner-tl"></div>' +
+      '<div class="flip-corner-badge corner-bl"></div>' +
       '</div>' +
-      '<div class="flip-edge-shadow left-edge"></div>' +
-      '<button class="flip-nav-arrow arrow-left" type="button" data-action="flip-click-left" aria-label="' + esc(t('flipNext')) + '" title="' + esc(t('flipNext')) + '">' +
+      '<div id="flipSlotRight" class="flipbook-page-wrapper slot-right">' +
+      '<div class="flipbook-page-inner"><canvas id="flipCanvasRight" class="flip-canvas" dir="ltr" style="direction:ltr;"></canvas></div>' +
+      '<div class="flip-gutter-shadow gutter-right"></div>' +
+      '<div class="flip-corner-badge corner-tr"></div>' +
+      '<div class="flip-corner-badge corner-br"></div>' +
+      '</div>' +
+      '<canvas id="flipCurlCanvas" class="flip-curl-canvas" aria-hidden="true"></canvas>' +
+      '</div>' +
+      '<div id="flipStackRight" class="flipbook-stack-edge stack-right"></div>' +
+      '<button id="flipArrowLeft" class="flip-nav-arrow arrow-left" type="button" data-action="flip-click-left" aria-label="' + esc(t('flipNext')) + '" title="' + esc(t('flipNext')) + '">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>' +
       '</button>' +
-      '</div>' +
-      '<div class="flipbook-page-wrapper page-right" data-action="flip-click-right" title="' + esc(t('flipPrev')) + ' (' + (ar() ? 'رجوع لليمين' : 'Turn right') + ')">' +
-      '<div class="flipbook-page-inner">' +
-      '<canvas id="flipCanvasRight" class="flip-canvas" dir="ltr" style="direction:ltr;"></canvas>' +
-      '<div id="flipPageNumRight" class="flip-page-number"></div>' +
-      '</div>' +
-      '<div class="flip-edge-shadow right-edge"></div>' +
-      '<button class="flip-nav-arrow arrow-right" type="button" data-action="flip-click-right" aria-label="' + esc(t('flipPrev')) + '" title="' + esc(t('flipPrev')) + '">' +
+      '<button id="flipArrowRight" class="flip-nav-arrow arrow-right" type="button" data-action="flip-click-right" aria-label="' + esc(t('flipPrev')) + '" title="' + esc(t('flipPrev')) + '">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>' +
-      '</button>' +
-      '</div>' +
-      '<div id="flipTurningLeaf" class="flip-turning-leaf" style="display:none;">' +
-      '<div class="flip-leaf-face flip-leaf-front"><div class="flip-leaf-tint"></div></div>' +
-      '<div class="flip-leaf-face flip-leaf-back"><div class="flip-leaf-tint"></div></div>' +
-      '</div>' +
-      '</div></div></div>' +
-      '<div class="pdf-bottom-bar flipbook-bottom-bar">' +
-      '<button id="flipPrevBtn" class="btn btn-sm btn-ghost pdf-page-btn" type="button" data-action="flip-prev" title="' + esc(t('flipPrev')) + '">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>' +
-      '<span>' + esc(t('flipPrev')) + '</span>' +
-      '</button>' +
-      '<div id="flipbookStatus" class="flipbook-status-label"></div>' +
-      '<button id="flipNextBtn" class="btn btn-sm btn-ghost pdf-page-btn" type="button" data-action="flip-next" title="' + esc(t('flipNext')) + '">' +
-      '<span>' + esc(t('flipNext')) + '</span>' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>' +
       '</button>' +
       '</div></div>' +
+      '<div id="flipFloatingHint" class="flipbook-floating-hint">💡 ' + esc(t('flipHintCurl')) + '</div>' +
+      '</div></div>' +
+      '<div class="pdf-bottom-bar flipbook-bottom-bar">' +
+      '<div class="flip-nav-cluster">' +
+      '<button id="flipFirstBtn" class="icon-btn flip-edge-btn" type="button" data-action="flip-first" aria-label="' + esc(t('flipFirst')) + '" title="' + esc(t('flipFirst')) + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="' + (ar() ? 'M19 5v14M14 18l-6-6 6-6' : 'M5 5v14M10 18l6-6-6-6') + '" transform="' + (ar() ? 'scale(-1,1) translate(-24,0)' : 'scale(-1,1) translate(-24,0)') + '"/></svg>' +
+      '</button>' +
+      '<button id="flipPrevBtn" class="btn btn-sm btn-ghost pdf-page-btn" type="button" data-action="flip-prev" title="' + esc(t('flipPrev')) + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="' + (ar() ? 'M9 18l6-6-6-6' : 'M15 18l-6-6 6-6') + '"/></svg>' +
+      '<span>' + esc(t('flipPrev')) + '</span>' +
+      '</button>' +
+      '</div>' +
+      '<div class="flip-scrubber-wrap">' +
+      '<input id="flipbookSlider" class="flip-range" type="range" min="1" max="1" value="1" aria-label="' + esc(t('pageLabel')) + '">' +
+      '<div id="flipbookStatus" class="flipbook-status-label"></div>' +
+      '</div>' +
+      '<div class="flip-nav-cluster">' +
+      '<button id="flipNextBtn" class="btn btn-sm btn-ghost pdf-page-btn" type="button" data-action="flip-next" title="' + esc(t('flipNext')) + '">' +
+      '<span>' + esc(t('flipNext')) + '</span>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="' + (ar() ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6') + '"/></svg>' +
+      '</button>' +
+      '<button id="flipLastBtn" class="icon-btn flip-edge-btn" type="button" data-action="flip-last" aria-label="' + esc(t('flipLast')) + '" title="' + esc(t('flipLast')) + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="' + (ar() ? 'M5 5v14M15 18l-6-6 6-6' : 'M19 5v14M9 18l6-6-6-6') + '"/></svg>' +
+      '</button>' +
+      '</div></div></div>' +
       '<div id="pdfGoogleView" class="pdf-view-pane">' +
       '<div class="pdf-notice-bar"><p>' + esc(t('googleNotice')) + '</p><button class="btn btn-sm btn-ghost" type="button" data-action="reload-google">' + esc(t('retry')) + '</button></div>' +
       '<div class="pdf-frame-wrap"><iframe id="pdfGoogleFrame" title="Google Docs Viewer" loading="lazy"></iframe></div>' +
@@ -492,6 +529,16 @@
     theme: 'sepia',           // default warm / sepia
     soundEnabled: true,       // default sound on
     flipPage: 1,
+    flipZoom: 1,
+    flipFitWidth: false,
+    flipBgTheme: 'wood',
+    flipThumbsOpen: false,
+    flipAutoPlaying: false,
+    flipAutoTimer: null,
+    flipPageCache: new Map(),
+    flipThumbObserver: null,
+    flipCurl: null,
+    flipLayout: { pageW: 400, pageH: 560, isSingle: false, isRtl: true, cur: 1 },
     isFlipping: false,
     touchStartX: 0,
     touchStartY: 0,
@@ -512,7 +559,8 @@
       if (ctx.state === 'suspended') {
         ctx.resume().catch(() => {});
       }
-      const duration = 0.28;
+      const now = ctx.currentTime;
+      const duration = 0.34;
       const bufferSize = Math.floor(ctx.sampleRate * duration);
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const output = buffer.getChannelData(0);
@@ -522,23 +570,29 @@
         b0 = 0.99886 * b0 + white * 0.0555179;
         b1 = 0.99332 * b1 + white * 0.0750759;
         b2 = 0.96900 * b2 + white * 0.1538520;
-        output[i] = (b0 + b1 + b2) * 0.25;
+        output[i] = (b0 + b1 + b2) * 0.28;
       }
       const noise = ctx.createBufferSource();
       noise.buffer = buffer;
+
       const filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.Q.value = 1.25;
-      filter.frequency.setValueAtTime(1600, ctx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(360, ctx.currentTime + duration);
+      filter.Q.value = 1.4;
+      filter.frequency.setValueAtTime(2100, now);
+      filter.frequency.exponentialRampToValueAtTime(950, now + 0.12);
+      filter.frequency.exponentialRampToValueAtTime(320, now + duration);
+
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.001, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.36, ctx.currentTime + 0.045);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.32, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.24, now + 0.22);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
       noise.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
-      noise.start();
+      noise.start(now);
     } catch (e) {
       /* AudioContext gesture requirement */
     }
@@ -611,6 +665,16 @@
     pdfState.item = item || null;
     pdfState.currentPage = 1;
     pdfState.flipPage = 1;
+    pdfState.flipZoom = 1;
+    pdfState.isFlipping = false;
+    stopFlipAuto();
+    if (pdfState.flipPageCache) pdfState.flipPageCache.clear();
+    if (pdfState.flipThumbObserver) {
+      try { pdfState.flipThumbObserver.disconnect(); } catch (e) {}
+      pdfState.flipThumbObserver = null;
+    }
+    const thumbsGrid = document.getElementById('flipThumbsGrid');
+    if (thumbsGrid) thumbsGrid.innerHTML = '';
     pdfState.scrollMode = 'continuous'; // default continuous scroll
     pdfState.theme = 'sepia';           // default warm / sepia mode
 
@@ -712,6 +776,10 @@
     if (nativeView) nativeView.classList.toggle('active', mode === 'native');
     if (chaptersView) chaptersView.classList.toggle('active', mode === 'chapters');
 
+    if (mode !== 'flipbook') {
+      stopFlipAuto();
+    }
+
     if (mode === 'builtin') {
       if (!pdfState.doc || pdfState.currentLoadedUrl !== pdfState.url) {
         loadBuiltinPdf();
@@ -721,10 +789,10 @@
     } else if (mode === 'flipbook') {
       if (!pdfState.doc || pdfState.currentLoadedUrl !== pdfState.url) {
         loadBuiltinPdf().then(() => {
-          renderFlipbookSpread();
+          requestAnimationFrame(() => renderFlipbookSpread());
         }).catch(() => {});
       } else {
-        renderFlipbookSpread();
+        requestAnimationFrame(() => renderFlipbookSpread());
       }
     } else if (mode === 'google') {
       loadGoogleViewer();
@@ -1183,161 +1251,208 @@
       '</div></div>';
   }
 
-  function renderFlipbookSpread() {
-    if (!pdfState.doc) return;
-    const stage = document.getElementById('flipbookStage');
-    if (!stage) return;
-    const bookEl = document.getElementById('flipbookBook');
-    const stageW = Math.max(280, stage.clientWidth - 16);
-    const stageH = Math.max(380, stage.clientHeight - 20);
-
-    const isExplicitSingle = pdfState.flipSpreadMode === 'single';
-    const isExplicitDouble = pdfState.flipSpreadMode === 'double';
-    const isMobile = stageW < 740;
-    const isSingle = isMobile || isExplicitSingle || (!isExplicitDouble && stageW < 740);
-
-    const spreadBtn = document.getElementById('flipSpreadBtn');
-    if (spreadBtn) {
-      spreadBtn.style.display = isMobile ? 'none' : 'inline-flex';
-    }
-
-    if (bookEl) {
-      bookEl.classList.toggle('is-single-page', isSingle);
-    }
-
-    const isFitWidth = Boolean(pdfState.flipFitWidth);
-    stage.classList.toggle('is-fit-width', isFitWidth);
-
-    const cur = pdfState.flipPage || 1;
-    const total = pdfState.totalPages || 1;
-
-    const flipInput = document.getElementById('flipbookPageInput');
-    if (flipInput) {
-      flipInput.value = String(cur);
-      flipInput.max = String(total);
-    }
-    const flipTotal = document.getElementById('flipbookTotalPages');
-    if (flipTotal) flipTotal.textContent = String(total);
-
-    const prevBtn = document.getElementById('flipPrevBtn');
-    if (prevBtn) prevBtn.disabled = cur <= 1;
-
-    const nextBtn = document.getElementById('flipNextBtn');
-    if (nextBtn) {
-      if (isSingle) {
-        nextBtn.disabled = cur >= total;
-      } else {
-        nextBtn.disabled = cur === 1 ? (total <= 1) : (cur + 1 >= total);
-      }
-    }
-
-    const statusEl = document.getElementById('flipbookStatus');
-    if (statusEl) {
-      if (isSingle || cur === 1) {
-        statusEl.textContent = (ar() ? 'صفحة ' : 'Page ') + cur + ' ' + (ar() ? 'من ' : 'of ') + total;
-      } else {
-        const rightNum = cur;
-        const leftNum = Math.min(total, cur + 1);
-        statusEl.textContent = (ar() ? 'صفحتان ' : 'Pages ') + rightNum + ' - ' + leftNum + ' ' + (ar() ? 'من ' : 'of ') + total;
-      }
-    }
-
-    // Dynamic width & height computation
-    const availableW = stageW - (isSingle ? 12 : 24);
-    let maxPageW, maxPageH;
-
-    if (isFitWidth) {
-      maxPageW = isSingle ? Math.min(availableW, 1100) : Math.min(Math.floor(availableW / 2), 920);
-      maxPageH = Math.round(maxPageW * 1.48);
-    } else {
-      const targetW = isSingle ? Math.min(availableW, 950) : Math.floor(availableW / 2);
-      const targetH = Math.max(500, stageH - (isSingle ? 16 : 24));
-      const maxWFromH = Math.floor(targetH / 1.36);
-      maxPageW = Math.min(targetW, maxWFromH);
-      maxPageH = targetH;
-    }
-
-    // Update toolbar buttons
-    const widthBtn = document.getElementById('flipWidthBtn');
-    const widthLbl = document.getElementById('flipWidthLabel');
-    if (widthBtn) widthBtn.classList.toggle('active', isFitWidth);
-    if (widthLbl) widthLbl.textContent = isFitWidth ? (ar() ? 'ملاءمة الشاشة' : 'Fit Screen') : (ar() ? 'تكبير العرض' : 'Fit Width');
-
-    const spreadIcon = document.getElementById('flipSpreadIcon');
-    const spreadLbl = document.getElementById('flipSpreadLabel');
-    if (spreadIcon) spreadIcon.textContent = isSingle ? '📄' : '📖';
-    if (spreadLbl) spreadLbl.textContent = isSingle ? (ar() ? 'صفحة واحدة' : 'Single Page') : (ar() ? 'صفحتان' : 'Two Pages');
-
-    const canvasR = document.getElementById('flipCanvasRight');
-    const canvasL = document.getElementById('flipCanvasLeft');
-    const numR = document.getElementById('flipPageNumRight');
-    const numL = document.getElementById('flipPageNumLeft');
-
-    if (isSingle) {
-      if (numR) numR.textContent = (ar() ? 'صفحة ' : 'Page ') + cur;
-      renderFlipPageToCanvas(cur, canvasR, maxPageW, maxPageH);
-    } else {
-      if (cur === 1) {
-        if (numR) numR.textContent = (ar() ? 'الغلاف · ص 1' : 'Cover · Page 1');
-        renderFlipPageToCanvas(1, canvasR, maxPageW, maxPageH);
-        if (canvasL) renderInsideCover(canvasL, maxPageW, maxPageH);
-        if (numL) numL.textContent = '';
-      } else {
-        const rightPage = cur;
-        const leftPage = cur + 1;
-        if (numR) numR.textContent = (ar() ? 'صفحة ' : 'Page ') + rightPage;
-        renderFlipPageToCanvas(rightPage, canvasR, maxPageW, maxPageH);
-
-        if (leftPage <= total) {
-          if (numL) numL.textContent = (ar() ? 'صفحة ' : 'Page ') + leftPage;
-          renderFlipPageToCanvas(leftPage, canvasL, maxPageW, maxPageH);
-        } else {
-          if (canvasL) renderInsideCover(canvasL, maxPageW, maxPageH);
-          if (numL) numL.textContent = '';
-        }
-      }
-    }
+  /* ------------------------------------------------------------
+     FlipHTML5-Grade Interactive 3D Page-Curl Book Engine
+     ------------------------------------------------------------ */
+  function isFlipBookRtl() {
+    return Boolean(ar() || /[\u0600-\u06FF]/.test(pdfState.title || ''));
   }
 
-  function renderFlipPageToCanvas(pageNum, canvas, maxWidth, maxHeight) {
-    if (!pdfState.doc || !canvas || pageNum < 1 || pageNum > pdfState.totalPages) return;
-    
-    // Cancel any ongoing render task on this canvas
-    if (canvas._renderTask) {
-      try { canvas._renderTask.cancel(); } catch (e) { /* ignore */ }
-      canvas._renderTask = null;
+  function getFlipSpreadLayout(pageNum, total, isSingle, isRtl) {
+    const tPages = Math.max(1, total || 1);
+    const p = Math.max(1, Math.min(tPages, pageNum || 1));
+
+    if (isSingle) {
+      return {
+        cur: p,
+        leftPage: null,
+        rightPage: p,
+        isCoverFront: p === 1,
+        isCoverBack: false,
+        shiftClass: '',
+        canPrev: p > 1,
+        canNext: p < tPages,
+        prevTarget: Math.max(1, p - 1),
+        nextTarget: Math.min(tPages, p + 1)
+      };
     }
-    canvas._targetPage = pageNum;
+
+    if (p === 1) {
+      return {
+        cur: 1,
+        leftPage: isRtl ? 1 : null,
+        rightPage: isRtl ? null : 1,
+        isCoverFront: true,
+        isCoverBack: false,
+        shiftClass: isRtl ? 'cover-on-left' : 'cover-on-right',
+        canPrev: false,
+        canNext: tPages > 1,
+        prevTarget: 1,
+        nextTarget: tPages > 1 ? 2 : 1
+      };
+    }
+
+    if (p === tPages && tPages % 2 === 0) {
+      return {
+        cur: tPages,
+        leftPage: isRtl ? null : tPages,
+        rightPage: isRtl ? tPages : null,
+        isCoverFront: false,
+        isCoverBack: true,
+        shiftClass: isRtl ? 'cover-on-right' : 'cover-on-left',
+        canPrev: true,
+        canNext: false,
+        prevTarget: Math.max(1, tPages - 2),
+        nextTarget: tPages
+      };
+    }
+
+    const cur = (p % 2 === 0) ? p : (p - 1);
+    const p1 = cur;
+    const p2 = (cur + 1 <= tPages) ? (cur + 1) : null;
+    const prevTarget = cur <= 2 ? 1 : cur - 2;
+    const canNext = cur + 1 < tPages;
+    const nextTarget = Math.min(tPages, cur + 2);
+
+    return {
+      cur,
+      leftPage: isRtl ? p2 : p1,
+      rightPage: isRtl ? p1 : p2,
+      isCoverFront: false,
+      isCoverBack: false,
+      shiftClass: '',
+      canPrev: cur > 1,
+      canNext,
+      prevTarget,
+      nextTarget
+    };
+  }
+
+  function getFlipTurnSpec(direction, layout, total, isSingle, isRtl) {
+    const isNext = direction > 0;
+    const targetPage = isNext ? layout.nextTarget : layout.prevTarget;
+    if (targetPage === layout.cur) return null;
+
+    const nextLayout = getFlipSpreadLayout(targetPage, total, isSingle, isRtl);
+
+    if (isSingle) {
+      const side = isRtl ? (isNext ? 'left' : 'right') : (isNext ? 'right' : 'left');
+      return {
+        direction,
+        targetPage,
+        isSingle: true,
+        reverseSingle: !isNext,
+        side: isRtl ? 'left' : 'right',
+        visualSide: side,
+        frontPage: isNext ? layout.cur : nextLayout.cur,
+        underPage: isNext ? nextLayout.cur : layout.cur,
+        backPage: null,
+        nextLayout
+      };
+    }
+
+    const side = isRtl ? (isNext ? 'left' : 'right') : (isNext ? 'right' : 'left');
+    if (side === 'left') {
+      return {
+        direction,
+        targetPage,
+        isSingle: false,
+        reverseSingle: false,
+        side: 'left',
+        visualSide: 'left',
+        frontPage: layout.leftPage,
+        underPage: nextLayout.leftPage,
+        backPage: nextLayout.rightPage,
+        nextLayout
+      };
+    }
+
+    return {
+      direction,
+      targetPage,
+      isSingle: false,
+      reverseSingle: false,
+      side: 'right',
+      visualSide: 'right',
+      frontPage: layout.rightPage,
+      underPage: nextLayout.rightPage,
+      backPage: nextLayout.leftPage,
+      nextLayout
+    };
+  }
+
+  function computeFlipPageBox(stage, isSingle) {
+    const isMobile = stage.clientWidth < 740;
+    const hReserve = isSingle ? 36 : 128;
+    const vReserve = isMobile ? 96 : 120;
+    const stageW = Math.max(260, stage.clientWidth - hReserve);
+    const stageH = Math.max(320, stage.clientHeight - vReserve);
+    const zoom = Math.max(0.75, Math.min(2.5, pdfState.flipZoom || 1));
+    const isFitWidth = Boolean(pdfState.flipFitWidth);
+
+    const availableW = stageW - (isSingle ? 12 : 20);
+    let basePageW, basePageH;
+
+    if (isFitWidth) {
+      basePageW = isSingle ? Math.min(availableW, 980) : Math.min(Math.floor(availableW / 2), 820);
+      basePageH = Math.round(basePageW * 1.42);
+    } else {
+      const targetW = isSingle ? Math.min(availableW, 820) : Math.floor(availableW / 2);
+      const targetH = Math.max(340, stageH);
+      const maxWFromH = Math.floor(targetH / 1.38);
+      basePageW = Math.min(targetW, maxWFromH);
+      basePageH = Math.round(basePageW * 1.414);
+      if (basePageH > targetH) {
+        basePageH = targetH;
+        basePageW = Math.round(basePageH / 1.414);
+      }
+    }
+
+    return {
+      pageW: Math.max(160, Math.round(basePageW * zoom)),
+      pageH: Math.max(220, Math.round(basePageH * zoom)),
+      isMobile,
+      zoom
+    };
+  }
+
+  function getOrRenderFlipPage(pageNum, pageW, pageH) {
+    if (!pdfState.doc || !pageNum || pageNum < 1 || pageNum > pdfState.totalPages) {
+      return Promise.resolve(null);
+    }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetPxW = Math.max(320, Math.round(pageW * Math.max(1.8, dpr * 1.5)));
+    const cacheKey = pdfState.url + '|' + pageNum + '|' + Math.round(targetPxW / 40);
+
+    if (pdfState.flipPageCache && pdfState.flipPageCache.has(cacheKey)) {
+      const cached = pdfState.flipPageCache.get(cacheKey);
+      // Refresh LRU position
+      pdfState.flipPageCache.delete(cacheKey);
+      pdfState.flipPageCache.set(cacheKey, cached);
+      return Promise.resolve(cached);
+    }
+
+    if (!pdfState._flipPending) pdfState._flipPending = new Map();
+    if (pdfState._flipPending.has(cacheKey)) {
+      return pdfState._flipPending.get(cacheKey);
+    }
 
     const currentDoc = pdfState.doc;
-    currentDoc.getPage(pageNum).then(async (page) => {
-      if (pdfState.doc !== currentDoc || canvas._targetPage !== pageNum) return;
+    const promise = currentDoc.getPage(pageNum).then(async (page) => {
+      if (pdfState.doc !== currentDoc) return null;
       const unscaled = page.getViewport({ scale: 1 });
-      const scaleW = maxWidth / unscaled.width;
-      const scaleH = maxHeight / unscaled.height;
-      const cssScale = pdfState.flipFitWidth ? scaleW : Math.min(scaleW, scaleH);
+      const scale = Math.max(1.6, targetPxW / unscaled.width);
+      const vp = page.getViewport({ scale });
 
-      // High-resolution internal rasterization (minimum scale 2.2) ensures
-      // that Arabic ligatures, kashidas (tatweel), and cursive joining strokes
-      // render with full subpixel accuracy without 1-pixel rounding breaks.
-      const dpr = window.devicePixelRatio || 1;
-      const renderScale = Math.max(2.2, cssScale * Math.max(2.5, dpr * 2.0));
-      const vp = page.getViewport({ scale: renderScale });
-
-      canvas.width = Math.floor(vp.width);
-      canvas.height = Math.floor(vp.height);
-      canvas.style.width = Math.floor(unscaled.width * cssScale) + 'px';
-      canvas.style.height = Math.floor(unscaled.height * cssScale) + 'px';
-
-      canvas.dir = 'ltr';
-      canvas.style.direction = 'ltr';
-
-      const ctx = canvas.getContext('2d', { alpha: false });
+      const off = document.createElement('canvas');
+      off.width = Math.floor(vp.width);
+      off.height = Math.floor(vp.height);
+      const ctx = off.getContext('2d', { alpha: false });
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.direction = 'ltr';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, off.width, off.height);
 
-      // Ensure page fonts are parsed and ready before painting
       try {
         await page.getOperatorList();
         if (document.fonts && document.fonts.ready) {
@@ -1345,116 +1460,678 @@
         }
       } catch (e) {}
 
-      if (pdfState.doc !== currentDoc || canvas._targetPage !== pageNum) return;
+      if (pdfState.doc !== currentDoc) return null;
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
 
-      if (canvas._renderTask) {
-        try { canvas._renderTask.cancel(); } catch (e) {}
+      if (pdfState.flipPageCache) {
+        pdfState.flipPageCache.set(cacheKey, off);
+        if (pdfState.flipPageCache.size > 18) {
+          const oldestKey = pdfState.flipPageCache.keys().next().value;
+          pdfState.flipPageCache.delete(oldestKey);
+        }
       }
-
-      const task = page.render({ canvasContext: ctx, viewport: vp });
-      canvas._renderTask = task;
-      await task.promise;
-      if (canvas._renderTask === task) {
-        canvas._renderTask = null;
-      }
+      return off;
     }).catch((err) => {
-      if (err && err.name === 'RenderingCancelledException') return;
-      console.warn('Flip page render note:', err);
+      if (err && err.name !== 'RenderingCancelledException') {
+        console.warn('Flip page raster note:', err);
+      }
+      return null;
+    }).finally(() => {
+      if (pdfState._flipPending) pdfState._flipPending.delete(cacheKey);
+    });
+
+    pdfState._flipPending.set(cacheKey, promise);
+    return promise;
+  }
+
+  function paintCachedToSlot(pageNum, canvas, pageW, pageH) {
+    if (!canvas) return Promise.resolve();
+    canvas._targetPage = pageNum;
+    if (!pageNum) {
+      canvas.width = 2;
+      canvas.height = 2;
+      canvas.style.width = pageW + 'px';
+      canvas.style.height = pageH + 'px';
+      const ctx = canvas.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, 2, 2);
+      return Promise.resolve();
+    }
+
+    canvas.style.width = pageW + 'px';
+    canvas.style.height = pageH + 'px';
+
+    return getOrRenderFlipPage(pageNum, pageW, pageH).then((off) => {
+      if (!off || canvas._targetPage !== pageNum) return;
+      canvas.width = off.width;
+      canvas.height = off.height;
+      canvas.style.width = pageW + 'px';
+      canvas.style.height = pageH + 'px';
+      const ctx = canvas.getContext('2d', { alpha: false });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(off, 0, 0);
     });
   }
 
-  function renderInsideCover(canvas, maxWidth, maxHeight) {
-    if (!canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.floor(maxWidth * 0.75 * dpr);
-    const h = Math.floor(maxHeight * 0.9 * dpr);
-    canvas.width = Math.max(200, w);
-    canvas.height = Math.max(300, h);
-    canvas.style.width = Math.floor(canvas.width / dpr) + 'px';
-    canvas.style.height = Math.floor(canvas.height / dpr) + 'px';
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    grad.addColorStop(0, '#fbf8f0');
-    grad.addColorStop(0.5, '#f4ece0');
-    grad.addColorStop(1, '#ebe0cf');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = 'rgba(110, 85, 60, 0.18)';
-    ctx.font = 'bold ' + Math.floor(canvas.width * 0.055) + 'px "Scheherazade New", serif, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(pdfState.title || 'د. يحيى أحمد المرهبي', canvas.width / 2, canvas.height / 2);
+  function prefetchFlipNeighbors(cur, total, pageW, pageH) {
+    const candidates = [cur + 1, cur + 2, cur + 3, cur + 4, cur - 1, cur - 2];
+    candidates.forEach((p, idx) => {
+      if (p >= 1 && p <= total) {
+        setTimeout(() => {
+          if (pdfState.doc && pdfState.mode === 'flipbook') {
+            getOrRenderFlipPage(p, pageW, pageH);
+          }
+        }, 50 + idx * 45);
+      }
+    });
   }
 
-  function flipbookTurn(direction) {
-    if (!pdfState.doc || pdfState.isFlipping) return;
-    const stage = document.getElementById('flipbookStage');
-    const bookEl = document.getElementById('flipbookBook');
-    const isSingle = bookEl && bookEl.classList.contains('is-single-page');
-    const total = pdfState.totalPages;
-    const cur = pdfState.flipPage || 1;
+  function updateFlipStackEdges(cur, total, isSingle, isRtl) {
+    const stackL = document.getElementById('flipStackLeft');
+    const stackR = document.getElementById('flipStackRight');
+    if (!stackL || !stackR) return;
+    if (isSingle || total <= 2) {
+      stackL.style.setProperty('--stack-w', '0px');
+      stackR.style.setProperty('--stack-w', '0px');
+      return;
+    }
+    const progress = Math.max(0, Math.min(1, (cur - 1) / Math.max(1, total - 1)));
+    const minW = 2;
+    const maxW = Math.min(14, Math.max(5, Math.round(total / 18)));
+    const readSideW = Math.round(minW + progress * (maxW - minW));
+    const unreadSideW = Math.round(minW + (1 - progress) * (maxW - minW));
 
-    let targetPage;
-    if (isSingle) {
-      targetPage = cur + direction;
+    if (isRtl) {
+      stackR.style.setProperty('--stack-w', readSideW + 'px');
+      stackL.style.setProperty('--stack-w', unreadSideW + 'px');
     } else {
-      if (direction > 0) {
-        targetPage = (cur === 1) ? 2 : cur + 2;
-      } else {
-        targetPage = (cur <= 3) ? 1 : cur - 2;
-      }
+      stackL.style.setProperty('--stack-w', readSideW + 'px');
+      stackR.style.setProperty('--stack-w', unreadSideW + 'px');
+    }
+  }
+
+  function buildFlipThumbsIfNeeded() {
+    const grid = document.getElementById('flipThumbsGrid');
+    const drawer = document.getElementById('flipThumbsDrawer');
+    if (!grid || !drawer || !pdfState.doc) return;
+    const total = pdfState.totalPages || 1;
+    if (grid.dataset.builtUrl === pdfState.url && grid.children.length === total) {
+      return;
+    }
+    grid.dataset.builtUrl = pdfState.url;
+    grid.innerHTML = '';
+
+    if (pdfState.flipThumbObserver) {
+      try { pdfState.flipThumbObserver.disconnect(); } catch (e) {}
     }
 
-    if (targetPage < 1 || targetPage > total) {
-      if (direction > 0 && cur < total) {
-        targetPage = total;
-      } else {
-        return;
+    const frag = document.createDocumentFragment();
+    for (let i = 1; i <= total; i++) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'flip-thumb-card';
+      card.dataset.page = String(i);
+      card.setAttribute('aria-label', (ar() ? 'صفحة ' : 'Page ') + i);
+
+      const cvs = document.createElement('canvas');
+      cvs.className = 'flip-thumb-canvas';
+      cvs.width = 140;
+      cvs.height = 198;
+
+      const lbl = document.createElement('span');
+      lbl.className = 'flip-thumb-num';
+      lbl.textContent = String(i);
+
+      card.appendChild(cvs);
+      card.appendChild(lbl);
+      card.addEventListener('click', () => {
+        jumpFlipPage(i);
+      });
+      frag.appendChild(card);
+    }
+    grid.appendChild(frag);
+
+    pdfState.flipThumbObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const card = entry.target;
+        pdfState.flipThumbObserver.unobserve(card);
+        if (card.dataset.rendered === '1') return;
+        card.dataset.rendered = '1';
+        const pNum = parseInt(card.dataset.page, 10);
+        const cvs = card.querySelector('canvas');
+        if (!cvs || !pdfState.doc) return;
+        pdfState.doc.getPage(pNum).then((page) => {
+          const vp = page.getViewport({ scale: 0.32 });
+          cvs.width = Math.floor(vp.width);
+          cvs.height = Math.floor(vp.height);
+          const ctx = cvs.getContext('2d', { alpha: false });
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, cvs.width, cvs.height);
+          page.render({ canvasContext: ctx, viewport: vp });
+        }).catch(() => {});
+      });
+    }, { root: grid, rootMargin: '220px 0px' });
+
+    grid.querySelectorAll('.flip-thumb-card').forEach((card) => {
+      pdfState.flipThumbObserver.observe(card);
+    });
+  }
+
+  function highlightActiveFlipThumbs(layout) {
+    const grid = document.getElementById('flipThumbsGrid');
+    if (!grid) return;
+    grid.querySelectorAll('.flip-thumb-card').forEach((card) => {
+      const p = parseInt(card.dataset.page, 10);
+      const isAct = (p === layout.leftPage || p === layout.rightPage || p === layout.cur);
+      card.classList.toggle('active', isAct);
+    });
+  }
+
+  function updateFlipStatusText(layout, total, isSingle) {
+    const statusEl = document.getElementById('flipbookStatus');
+    if (!statusEl) return;
+    if (isSingle || layout.isCoverFront || layout.isCoverBack || !layout.leftPage || !layout.rightPage) {
+      statusEl.textContent = (ar() ? 'صفحة ' : 'Page ') + layout.cur + ' ' + (ar() ? 'من ' : 'of ') + total;
+    } else {
+      const pLow = Math.min(layout.leftPage, layout.rightPage);
+      const pHigh = Math.max(layout.leftPage, layout.rightPage);
+      statusEl.textContent = (ar() ? 'صفحتان ' : 'Pages ') + pLow + ' – ' + pHigh + ' ' + (ar() ? 'من ' : 'of ') + total;
+    }
+  }
+
+  function renderFlipbookSpread() {
+    if (!pdfState.doc) return;
+    const stage = document.getElementById('flipbookStage');
+    if (!stage) return;
+    const bookEl = document.getElementById('flipbookBook');
+    const surfaceEl = document.getElementById('flipPagesSurface');
+    const total = pdfState.totalPages || 1;
+    const isRtl = isFlipBookRtl();
+
+    const isExplicitSingle = pdfState.flipSpreadMode === 'single';
+    const isExplicitDouble = pdfState.flipSpreadMode === 'double';
+    const probeW = Math.max(280, stage.clientWidth - 28);
+    const isMobile = probeW < 740;
+    const isSingle = isMobile || isExplicitSingle || (!isExplicitDouble && isMobile);
+
+    const spreadBtn = document.getElementById('flipSpreadBtn');
+    if (spreadBtn) spreadBtn.style.display = isMobile ? 'none' : 'inline-flex';
+
+    const layout = getFlipSpreadLayout(pdfState.flipPage || 1, total, isSingle, isRtl);
+    pdfState.flipPage = layout.cur;
+
+    const box = computeFlipPageBox(stage, isSingle);
+    pdfState.flipLayout = {
+      pageW: box.pageW,
+      pageH: box.pageH,
+      isSingle,
+      isRtl,
+      cur: layout.cur,
+      layout
+    };
+
+    stage.classList.toggle('is-fit-width', Boolean(pdfState.flipFitWidth));
+    stage.classList.toggle('is-zoomed', box.zoom > 1.02);
+    stage.classList.remove('bg-wood', 'bg-slate', 'bg-light');
+    stage.classList.add('bg-' + (pdfState.flipBgTheme || 'wood'));
+
+    if (bookEl) {
+      bookEl.classList.toggle('is-single-page', isSingle);
+      bookEl.classList.toggle('is-cover-front', layout.isCoverFront);
+      bookEl.classList.toggle('is-cover-back', layout.isCoverBack);
+      bookEl.classList.remove('cover-on-left', 'cover-on-right');
+      if (layout.shiftClass) bookEl.classList.add(layout.shiftClass);
+    }
+
+    const slotL = document.getElementById('flipSlotLeft');
+    const slotR = document.getElementById('flipSlotRight');
+    if (slotL) {
+      slotL.style.width = box.pageW + 'px';
+      slotL.style.height = box.pageH + 'px';
+      slotL.style.visibility = '';
+      slotL.classList.toggle('slot-empty', !layout.leftPage);
+      slotL.classList.toggle('slot-active', Boolean(layout.leftPage));
+    }
+    if (slotR) {
+      slotR.style.width = box.pageW + 'px';
+      slotR.style.height = box.pageH + 'px';
+      slotR.style.visibility = '';
+      slotR.classList.toggle('slot-empty', !layout.rightPage);
+      slotR.classList.toggle('slot-active', Boolean(layout.rightPage));
+    }
+
+    const curlCanvas = document.getElementById('flipCurlCanvas');
+    if (curlCanvas && surfaceEl) {
+      const bookW = isSingle ? box.pageW : box.pageW * 2;
+      const pad = 36;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      curlCanvas.style.width = (bookW + pad * 2) + 'px';
+      curlCanvas.style.height = (box.pageH + pad * 2) + 'px';
+      curlCanvas.width = Math.round((bookW + pad * 2) * dpr);
+      curlCanvas.height = Math.round((box.pageH + pad * 2) * dpr);
+    }
+
+    updateFlipStackEdges(layout.cur, total, isSingle, isRtl);
+
+    // Update toolbar & scrubber state
+    const flipInput = document.getElementById('flipbookPageInput');
+    if (flipInput) {
+      flipInput.value = String(layout.cur);
+      flipInput.max = String(total);
+    }
+    const flipTotal = document.getElementById('flipbookTotalPages');
+    if (flipTotal) flipTotal.textContent = String(total);
+
+    const slider = document.getElementById('flipbookSlider');
+    if (slider) {
+      slider.dir = isRtl ? 'rtl' : 'ltr';
+      slider.min = '1';
+      slider.max = String(total);
+      slider.value = String(layout.cur);
+    }
+
+    const canTurnLeft = isRtl ? layout.canNext : layout.canPrev;
+    const canTurnRight = isRtl ? layout.canPrev : layout.canNext;
+    const arrowL = document.getElementById('flipArrowLeft');
+    const arrowR = document.getElementById('flipArrowRight');
+    if (arrowL) arrowL.disabled = !canTurnLeft;
+    if (arrowR) arrowR.disabled = !canTurnRight;
+
+    const firstBtn = document.getElementById('flipFirstBtn');
+    const prevBtn = document.getElementById('flipPrevBtn');
+    const nextBtn = document.getElementById('flipNextBtn');
+    const lastBtn = document.getElementById('flipLastBtn');
+    if (firstBtn) firstBtn.disabled = !layout.canPrev;
+    if (prevBtn) prevBtn.disabled = !layout.canPrev;
+    if (nextBtn) nextBtn.disabled = !layout.canNext;
+    if (lastBtn) lastBtn.disabled = !layout.canNext;
+
+    updateFlipStatusText(layout, total, isSingle);
+
+    const zoomLbl = document.getElementById('flipZoomLabel');
+    if (zoomLbl) zoomLbl.textContent = Math.round(box.zoom * 100) + '%';
+
+    const widthBtn = document.getElementById('flipWidthBtn');
+    const widthLbl = document.getElementById('flipWidthLabel');
+    if (widthBtn) widthBtn.classList.toggle('active', Boolean(pdfState.flipFitWidth));
+    if (widthLbl) widthLbl.textContent = pdfState.flipFitWidth ? (ar() ? 'ملاءمة الشاشة' : 'Fit Screen') : (ar() ? 'تكبير العرض' : 'Fit Width');
+
+    const spreadIcon = document.getElementById('flipSpreadIcon');
+    const spreadLbl = document.getElementById('flipSpreadLabel');
+    if (spreadIcon) spreadIcon.textContent = isSingle ? '📄' : '📖';
+    if (spreadLbl) spreadLbl.textContent = isSingle ? (ar() ? 'صفحة واحدة' : 'Single Page') : (ar() ? 'صفحتان' : 'Two Pages');
+
+    const canvasL = document.getElementById('flipCanvasLeft');
+    const canvasR = document.getElementById('flipCanvasRight');
+    if (!isSingle && layout.leftPage) {
+      paintCachedToSlot(layout.leftPage, canvasL, box.pageW, box.pageH);
+    } else if (canvasL) {
+      paintCachedToSlot(null, canvasL, box.pageW, box.pageH);
+    }
+
+    if (layout.rightPage) {
+      paintCachedToSlot(layout.rightPage, canvasR, box.pageW, box.pageH);
+    } else if (canvasR) {
+      paintCachedToSlot(null, canvasR, box.pageW, box.pageH);
+    }
+
+    prefetchFlipNeighbors(layout.cur, total, box.pageW, box.pageH);
+    if (pdfState.flipThumbsOpen) {
+      buildFlipThumbsIfNeeded();
+      highlightActiveFlipThumbs(layout);
+    }
+    initFlipbookInteractions();
+  }
+
+  /* Geometric Half-Plane Clip + Reflected Curl Renderer (60fps) */
+  function clipPolyHalfPlane(poly, mx, my, nx, ny, keepNegative) {
+    const out = [];
+    const len = poly.length;
+    if (len === 0) return out;
+    for (let i = 0; i < len; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % len];
+      const da = ((a[0] - mx) * nx + (a[1] - my) * ny) * (keepNegative ? 1 : -1);
+      const db = ((b[0] - mx) * nx + (b[1] - my) * ny) * (keepNegative ? 1 : -1);
+      if (da <= 0 && db <= 0) {
+        out.push(b);
+      } else if (da <= 0 && db > 0) {
+        const t = da / (da - db);
+        out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      } else if (da > 0 && db <= 0) {
+        const t = da / (da - db);
+        out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+        out.push(b);
       }
     }
-    if (targetPage === cur) return;
+    return out;
+  }
+
+  function tracePoly(ctx, poly) {
+    if (!poly || poly.length < 3) return;
+    ctx.beginPath();
+    ctx.moveTo(poly[0][0], poly[0][1]);
+    for (let i = 1; i < poly.length; i++) {
+      ctx.lineTo(poly[i][0], poly[i][1]);
+    }
+    ctx.closePath();
+  }
+
+  function constrainCornerToSpine(px, py, cx, cy, spineX, pageW, pageH) {
+    const sSameX = spineX, sSameY = cy;
+    const dx1 = px - sSameX, dy1 = py - sSameY;
+    const dist1 = Math.hypot(dx1, dy1);
+    if (dist1 > pageW && dist1 > 0.001) {
+      px = sSameX + (dx1 / dist1) * pageW;
+      py = sSameY + (dy1 / dist1) * pageW;
+    }
+
+    const sOppX = spineX, sOppY = pageH - cy;
+    const maxR2 = Math.hypot(pageW, pageH);
+    const dx2 = px - sOppX, dy2 = py - sOppY;
+    const dist2 = Math.hypot(dx2, dy2);
+    if (dist2 > maxR2 && dist2 > 0.001) {
+      px = sOppX + (dx2 / dist2) * maxR2;
+      py = sOppY + (dy2 / dist2) * maxR2;
+    }
+    return [px, py];
+  }
+
+  function clearFlipCurlCanvas() {
+    const c = document.getElementById('flipCurlCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    if (ctx) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, c.width, c.height);
+    }
+  }
+
+  function drawPageCurl(opts) {
+    const c = document.getElementById('flipCurlCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+
+    const { pageW, pageH, isSingle, side, cornerX, cornerY, dragX, dragY, frontCanvas, underCanvas, backCanvas, drawStationaryFront } = opts;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pad = 36;
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    const slotX = isSingle ? 0 : (side === 'left' ? 0 : pageW);
+    const spineX = isSingle ? (side === 'left' ? pageW : 0) : pageW;
+    const clamped = constrainCornerToSpine(dragX, dragY, cornerX, cornerY, spineX, pageW, pageH);
+    const px = clamped[0], py = clamped[1];
+
+    const vx = px - cornerX;
+    const vy = py - cornerY;
+    const dist = Math.hypot(vx, vy);
+    if (dist < 1.5) return;
+
+    const nx = vx / dist;
+    const ny = vy / dist;
+    const mx = (cornerX + px) * 0.5;
+    const my = (cornerY + py) * 0.5;
+
+    const rect = [
+      [slotX, 0],
+      [slotX + pageW, 0],
+      [slotX + pageW, pageH],
+      [slotX, pageH]
+    ];
+
+    const polyFold = clipPolyHalfPlane(rect, mx, my, nx, ny, true);
+    const polyKeep = clipPolyHalfPlane(rect, mx, my, nx, ny, false);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.translate(pad, pad);
+
+    // 1. Draw stationary un-folded portion of turning page (if requested)
+    if (drawStationaryFront && polyKeep.length >= 3 && frontCanvas) {
+      ctx.save();
+      tracePoly(ctx, polyKeep);
+      ctx.clip();
+      ctx.drawImage(frontCanvas, slotX, 0, pageW, pageH);
+      ctx.restore();
+    }
+
+    // 2. Draw uncovered page underneath polyFold + cast shadow along fold line
+    if (polyFold.length >= 3) {
+      if (underCanvas) {
+        ctx.save();
+        tracePoly(ctx, polyFold);
+        ctx.clip();
+        ctx.drawImage(underCanvas, slotX, 0, pageW, pageH);
+
+        // Soft curved shadow cast onto underlying page along fold crease
+        const shadowDepth = Math.min(72, Math.max(24, dist * 0.25));
+        const grad = ctx.createLinearGradient(mx, my, mx - nx * shadowDepth, my - ny * shadowDepth);
+        grad.addColorStop(0, 'rgba(0,0,0,0.42)');
+        grad.addColorStop(0.35, 'rgba(0,0,0,0.16)');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(-pad, -pad, (isSingle ? pageW : pageW * 2) + pad * 2, pageH + pad * 2);
+        ctx.restore();
+      }
+
+      // Reflection transform matrix across fold line
+      const a = 1 - 2 * nx * nx;
+      const b = -2 * nx * ny;
+      const cm = -2 * nx * ny;
+      const d = 1 - 2 * ny * ny;
+      const dotM = mx * nx + my * ny;
+      const e = 2 * dotM * nx;
+      const f = 2 * dotM * ny;
+
+      const polyReflected = polyFold.map(([x, y]) => [a * x + cm * y + e, b * x + d * y + f]);
+
+      // 3. Outer drop shadow beneath the lifted curled flap
+      ctx.save();
+      tracePoly(ctx, polyReflected);
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
+      ctx.shadowBlur = Math.min(28, 10 + dist * 0.08);
+      ctx.shadowOffsetX = nx * 4;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = '#f8f4ea';
+      ctx.fill();
+      ctx.restore();
+
+      // 4. Draw reflected back face of the turning leaf
+      ctx.save();
+      ctx.transform(a, b, cm, d, e, f);
+      tracePoly(ctx, polyFold);
+      ctx.clip();
+
+      if (backCanvas) {
+        ctx.save();
+        ctx.translate(slotX + pageW, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(backCanvas, 0, 0, pageW, pageH);
+        ctx.restore();
+      } else {
+        const paperGrad = ctx.createLinearGradient(slotX, 0, slotX + pageW, pageH);
+        paperGrad.addColorStop(0, '#fbf8f0');
+        paperGrad.addColorStop(1, '#f0e7d6');
+        ctx.fillStyle = paperGrad;
+        ctx.fillRect(slotX, 0, pageW, pageH);
+      }
+
+      // 3D cylindrical curl lighting sheen & fold shadow across the back face
+      const curlWidth = Math.min(64, Math.max(22, dist * 0.28));
+      const sheen = ctx.createLinearGradient(mx, my, mx - nx * curlWidth, my - ny * curlWidth);
+      sheen.addColorStop(0, 'rgba(0,0,0,0.20)');
+      sheen.addColorStop(0.18, 'rgba(255,255,255,0.34)');
+      sheen.addColorStop(0.48, 'rgba(0,0,0,0.03)');
+      sheen.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(slotX - 40, -40, pageW + 80, pageH + 80);
+
+      // Subtle paper edge outline on curled edge
+      ctx.strokeStyle = 'rgba(130,110,85,0.28)';
+      ctx.lineWidth = 1;
+      tracePoly(ctx, polyFold);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+  }
+
+  function animateCurlTrajectory(opts) {
+    if (pdfState.flipCurl && pdfState.flipCurl.animId) {
+      cancelAnimationFrame(pdfState.flipCurl.animId);
+    }
+    const { startX, startY, endX, endY, duration, onDone, drawStationaryFront, ...rest } = opts;
+    const t0 = performance.now();
+
+    return new Promise((resolve) => {
+      function step(now) {
+        const raw = Math.min(1, (now - t0) / Math.max(80, duration || 520));
+        // Smooth cubic ease-in-out
+        const ease = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+        const arcLift = Math.sin(raw * Math.PI) * (rest.arcY || 0);
+        const curX = startX + (endX - startX) * ease;
+        const curY = startY + (endY - startY) * ease + arcLift;
+
+        drawPageCurl({
+          ...rest,
+          dragX: curX,
+          dragY: curY,
+          drawStationaryFront
+        });
+
+        if (raw < 1) {
+          const id = requestAnimationFrame(step);
+          if (!pdfState.flipCurl) pdfState.flipCurl = {};
+          pdfState.flipCurl.animId = id;
+        } else {
+          clearFlipCurlCanvas();
+          if (onDone) onDone();
+          resolve();
+        }
+      }
+      const id = requestAnimationFrame(step);
+      if (!pdfState.flipCurl) pdfState.flipCurl = {};
+      pdfState.flipCurl.animId = id;
+    });
+  }
+
+  async function flipbookTurn(direction, originCornerY) {
+    if (!pdfState.doc || pdfState.isFlipping) return;
+    const fl = pdfState.flipLayout;
+    if (!fl || !fl.layout) return;
+
+    const total = pdfState.totalPages || 1;
+    const spec = getFlipTurnSpec(direction, fl.layout, total, fl.isSingle, fl.isRtl);
+    if (!spec) return;
 
     pdfState.isFlipping = true;
     playPageFlipSound();
 
-    const leaf = document.getElementById('flipTurningLeaf');
+    const { pageW, pageH } = fl;
+    const isCoverTransition = fl.layout.isCoverFront || spec.nextLayout.isCoverFront || fl.layout.isCoverBack || spec.nextLayout.isCoverBack;
 
-    if (bookEl && leaf) {
-      const isNext = direction > 0;
-      const turnClass = isNext ? 'flip-anim-next' : 'flip-anim-prev';
+    // Fetch required canvases before starting animation so there is zero white flash
+    const [frontCanvas, underCanvas, backCanvas] = await Promise.all([
+      getOrRenderFlipPage(spec.frontPage, pageW, pageH),
+      getOrRenderFlipPage(spec.underPage, pageW, pageH),
+      getOrRenderFlipPage(spec.backPage, pageW, pageH)
+    ]);
 
-      // Snapshot active turning page onto dynamic 3D leaf
-      const leafFront = leaf.querySelector('.flip-leaf-front');
-      const srcCanvas = isNext ? document.getElementById('flipCanvasRight') : document.getElementById('flipCanvasLeft');
-      if (srcCanvas && leafFront) {
-        try {
-          leafFront.style.backgroundImage = 'url(' + srcCanvas.toDataURL('image/jpeg', 0.85) + ')';
-        } catch (e) {
-          leafFront.style.backgroundImage = 'none';
-        }
+    const slotL = document.getElementById('flipSlotLeft');
+    const slotR = document.getElementById('flipSlotRight');
+    const bookEl = document.getElementById('flipbookBook');
+
+    // Coordinate endpoints for the corner trajectory
+    const cy = typeof originCornerY === 'number' ? originCornerY : pageH;
+    let cornerX, startX, endX;
+
+    if (spec.isSingle) {
+      // Single page RTL has spine on right (pageW), open edge on left (0); LTR vice versa
+      const spineRight = fl.isRtl;
+      cornerX = spineRight ? 0 : pageW;
+      if (spec.reverseSingle) {
+        startX = spineRight ? pageW * 0.96 : pageW * 0.04;
+        endX = cornerX;
+      } else {
+        startX = cornerX;
+        endX = spineRight ? pageW : 0;
       }
-
-      leaf.style.display = 'block';
-      bookEl.classList.add(turnClass);
-
-      setTimeout(() => {
-        pdfState.flipPage = targetPage;
-        renderFlipbookSpread();
-        bookEl.classList.remove(turnClass);
-        leaf.style.display = 'none';
-        pdfState.isFlipping = false;
-      }, 420);
+    } else if (spec.side === 'left') {
+      cornerX = 0;
+      startX = 0;
+      endX = pageW * 2;
     } else {
-      pdfState.flipPage = targetPage;
-      renderFlipbookSpread();
-      pdfState.isFlipping = false;
+      cornerX = pageW * 2;
+      startX = pageW * 2;
+      endX = 0;
     }
+
+    // Hide turning slot underneath while curl canvas owns full turning rectangle (clean cover open/close!)
+    if (!spec.isSingle && isCoverTransition && bookEl) {
+      bookEl.classList.remove('is-cover-front', 'is-cover-back', 'cover-on-left', 'cover-on-right');
+      if (spec.nextLayout.shiftClass) bookEl.classList.add(spec.nextLayout.shiftClass);
+    }
+    if (spec.isSingle && slotR) {
+      slotR.style.visibility = 'hidden';
+    } else if (spec.side === 'left' && slotL) {
+      slotL.style.visibility = 'hidden';
+    } else if (spec.side === 'right' && slotR) {
+      slotR.style.visibility = 'hidden';
+    }
+
+    await animateCurlTrajectory({
+      pageW,
+      pageH,
+      isSingle: spec.isSingle,
+      side: spec.side,
+      cornerX,
+      cornerY: cy,
+      startX,
+      startY: cy,
+      endX,
+      endY: cy,
+      arcY: cy >= pageH * 0.5 ? -Math.min(54, pageH * 0.08) : Math.min(54, pageH * 0.08),
+      duration: 560,
+      frontCanvas,
+      underCanvas,
+      backCanvas,
+      drawStationaryFront: true
+    });
+
+    pdfState.flipPage = spec.targetPage;
+    pdfState.isFlipping = false;
+    renderFlipbookSpread();
+  }
+
+  function jumpFlipPage(target) {
+    if (!pdfState.doc) return;
+    const total = pdfState.totalPages || 1;
+    const val = Math.max(1, Math.min(total, parseInt(target, 10) || 1));
+    const fl = pdfState.flipLayout;
+    if (fl && fl.layout && !pdfState.isFlipping) {
+      if (val === fl.layout.nextTarget) { flipbookTurn(1); return; }
+      if (val === fl.layout.prevTarget) { flipbookTurn(-1); return; }
+    }
+    pdfState.flipPage = val;
+    renderFlipbookSpread();
   }
 
   function toggleFlipWidth() {
     pdfState.flipFitWidth = !pdfState.flipFitWidth;
+    if (pdfState.flipFitWidth) pdfState.flipZoom = 1;
+    renderFlipbookSpread();
+  }
+
+  function zoomFlipBook(deltaOrReset) {
+    if (deltaOrReset === 'reset') {
+      pdfState.flipZoom = 1;
+    } else {
+      pdfState.flipFitWidth = false;
+      pdfState.flipZoom = Math.max(0.75, Math.min(2.25, Number(((pdfState.flipZoom || 1) + deltaOrReset).toFixed(2))));
+    }
     renderFlipbookSpread();
   }
 
@@ -1465,6 +2142,377 @@
       pdfState.flipSpreadMode = 'double';
     }
     renderFlipbookSpread();
+  }
+
+  function toggleFlipThumbs() {
+    pdfState.flipThumbsOpen = !pdfState.flipThumbsOpen;
+    const drawer = document.getElementById('flipThumbsDrawer');
+    const btn = document.getElementById('flipThumbsBtn');
+    if (drawer) {
+      drawer.classList.toggle('open', pdfState.flipThumbsOpen);
+      drawer.setAttribute('aria-hidden', pdfState.flipThumbsOpen ? 'false' : 'true');
+    }
+    if (btn) btn.classList.toggle('active', pdfState.flipThumbsOpen);
+    if (pdfState.flipThumbsOpen) {
+      buildFlipThumbsIfNeeded();
+      if (pdfState.flipLayout && pdfState.flipLayout.layout) {
+        highlightActiveFlipThumbs(pdfState.flipLayout.layout);
+      }
+    }
+    setTimeout(() => {
+      if (pdfState.mode === 'flipbook') renderFlipbookSpread();
+    }, 300);
+  }
+
+  function stopFlipAuto() {
+    pdfState.flipAutoPlaying = false;
+    if (pdfState.flipAutoTimer) {
+      clearInterval(pdfState.flipAutoTimer);
+      pdfState.flipAutoTimer = null;
+    }
+    const btn = document.getElementById('flipAutoBtn');
+    const icon = document.getElementById('flipAutoIcon');
+    const lbl = document.getElementById('flipAutoLabel');
+    if (btn) btn.classList.remove('active');
+    if (icon) icon.textContent = '▶';
+    if (lbl) lbl.textContent = esc(t('flipAuto'));
+  }
+
+  function toggleFlipAuto() {
+    if (pdfState.flipAutoPlaying) {
+      stopFlipAuto();
+      return;
+    }
+    pdfState.flipAutoPlaying = true;
+    const btn = document.getElementById('flipAutoBtn');
+    const icon = document.getElementById('flipAutoIcon');
+    const lbl = document.getElementById('flipAutoLabel');
+    if (btn) btn.classList.add('active');
+    if (icon) icon.textContent = '⏸';
+    if (lbl) lbl.textContent = esc(t('flipAutoStop'));
+
+    pdfState.flipAutoTimer = setInterval(() => {
+      if (!pdfState.doc || pdfState.mode !== 'flipbook') {
+        stopFlipAuto();
+        return;
+      }
+      const fl = pdfState.flipLayout;
+      if (!fl || !fl.layout || !fl.layout.canNext) {
+        stopFlipAuto();
+        return;
+      }
+      flipbookTurn(1);
+    }, 4200);
+  }
+
+  function cycleFlipBg() {
+    const order = ['wood', 'slate', 'light'];
+    const curIdx = order.indexOf(pdfState.flipBgTheme || 'wood');
+    const next = order[(curIdx + 1) % order.length];
+    pdfState.flipBgTheme = next;
+
+    const stage = document.getElementById('flipbookStage');
+    if (stage) {
+      stage.classList.remove('bg-wood', 'bg-slate', 'bg-light');
+      stage.classList.add('bg-' + next);
+    }
+    const icon = document.getElementById('flipBgIcon');
+    const lbl = document.getElementById('flipBgLabel');
+    const meta = {
+      wood: ['🪵', ar() ? 'خشبي' : 'Wood'],
+      slate: ['🌌', ar() ? 'كلاسيكي' : 'Slate'],
+      light: ['☀️', ar() ? 'نهاري' : 'Daylight']
+    }[next];
+    if (icon) icon.textContent = meta[0];
+    if (lbl) lbl.textContent = meta[1];
+  }
+
+  function initFlipbookInteractions() {
+    const surface = document.getElementById('flipPagesSurface');
+    const stage = document.getElementById('flipbookStage');
+    const slider = document.getElementById('flipbookSlider');
+
+    if (slider && !slider.dataset.bound) {
+      slider.dataset.bound = 'true';
+      let sliderTimer = null;
+      slider.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        const total = pdfState.totalPages || 1;
+        const fl = pdfState.flipLayout || {};
+        const previewLayout = getFlipSpreadLayout(val, total, Boolean(fl.isSingle), Boolean(fl.isRtl));
+        updateFlipStatusText(previewLayout, total, Boolean(fl.isSingle));
+        clearTimeout(sliderTimer);
+        sliderTimer = setTimeout(() => {
+          jumpFlipPage(val);
+        }, 90);
+      });
+      slider.addEventListener('change', (e) => {
+        clearTimeout(sliderTimer);
+        jumpFlipPage(parseInt(e.target.value, 10));
+      });
+    }
+
+    if (surface && !surface.dataset.curlBound) {
+      surface.dataset.curlBound = 'true';
+      let dragState = null;
+      let panState = null;
+
+      surface.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        if (pdfState.isFlipping) return;
+        zoomFlipBook((pdfState.flipZoom || 1) > 1.05 ? 'reset' : 0.55);
+      });
+
+      surface.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const fl = pdfState.flipLayout;
+        if (!fl || !fl.layout || pdfState.isFlipping) return;
+
+        // If zoomed in, pan stage instead of page curl
+        if (fl.zoom > 1.02 && stage) {
+          panState = {
+            x: e.clientX,
+            y: e.clientY,
+            sl: stage.scrollLeft,
+            st: stage.scrollTop
+          };
+          stage.classList.add('is-panning');
+          try { surface.setPointerCapture(e.pointerId); } catch (err) {}
+          return;
+        }
+
+        const rect = surface.getBoundingClientRect();
+        const lx = e.clientX - rect.left;
+        const ly = e.clientY - rect.top;
+        const totalW = rect.width;
+        const isLeftHalf = fl.isSingle ? true : (lx < totalW * 0.5);
+
+        // Determine turn direction from side clicked/dragged
+        let direction = 0;
+        if (fl.isSingle) {
+          // Single page: left third -> Next (RTL) / Prev (LTR); right third -> Prev (RTL) / Next (LTR)
+          if (lx < totalW * 0.42) direction = fl.isRtl ? 1 : -1;
+          else if (lx > totalW * 0.58) direction = fl.isRtl ? -1 : 1;
+        } else {
+          if (isLeftHalf) direction = fl.isRtl ? 1 : -1;
+          else direction = fl.isRtl ? -1 : 1;
+        }
+
+        const spec = direction ? getFlipTurnSpec(direction, fl.layout, pdfState.totalPages, fl.isSingle, fl.isRtl) : null;
+        const cornerY = ly < fl.pageH * 0.5 ? 0 : fl.pageH;
+
+        dragState = {
+          pointerId: e.pointerId,
+          startX: lx,
+          startY: ly,
+          curX: lx,
+          curY: ly,
+          startTime: Date.now(),
+          dragging: false,
+          direction,
+          spec,
+          cornerY,
+          frontCanvas: null,
+          underCanvas: null,
+          backCanvas: null
+        };
+
+        if (spec && !spec.reverseSingle) {
+          Promise.all([
+            getOrRenderFlipPage(spec.frontPage, fl.pageW, fl.pageH),
+            getOrRenderFlipPage(spec.underPage, fl.pageW, fl.pageH),
+            getOrRenderFlipPage(spec.backPage, fl.pageW, fl.pageH)
+          ]).then(([fc, uc, bc]) => {
+            if (dragState && dragState.spec === spec) {
+              dragState.frontCanvas = fc;
+              dragState.underCanvas = uc;
+              dragState.backCanvas = bc;
+            }
+          });
+        }
+      });
+
+      surface.addEventListener('pointermove', (e) => {
+        const fl = pdfState.flipLayout;
+        if (!fl || !fl.layout) return;
+
+        if (panState && stage) {
+          stage.scrollLeft = panState.sl - (e.clientX - panState.x);
+          stage.scrollTop = panState.st - (e.clientY - panState.y);
+          return;
+        }
+
+        const rect = surface.getBoundingClientRect();
+        const lx = e.clientX - rect.left;
+        const ly = e.clientY - rect.top;
+
+        // Live drag curl
+        if (dragState && dragState.spec && !dragState.spec.reverseSingle) {
+          const dx = lx - dragState.startX;
+          const dy = ly - dragState.startY;
+          if (!dragState.dragging && Math.hypot(dx, dy) > 8 && Math.abs(dx) > Math.abs(dy) * 0.6) {
+            dragState.dragging = true;
+            pdfState.isFlipping = true;
+            try { surface.setPointerCapture(e.pointerId); } catch (err) {}
+            const slotL = document.getElementById('flipSlotLeft');
+            const slotR = document.getElementById('flipSlotRight');
+            if (dragState.spec.isSingle && slotR) slotR.style.visibility = 'hidden';
+            else if (dragState.spec.side === 'left' && slotL) slotL.style.visibility = 'hidden';
+            else if (dragState.spec.side === 'right' && slotR) slotR.style.visibility = 'hidden';
+          }
+
+          if (dragState.dragging) {
+            dragState.curX = lx;
+            dragState.curY = ly;
+            const cornerX = dragState.spec.side === 'left' ? 0 : (fl.isSingle ? fl.pageW : fl.pageW * 2);
+            drawPageCurl({
+              pageW: fl.pageW,
+              pageH: fl.pageH,
+              isSingle: fl.isSingle,
+              side: dragState.spec.side,
+              cornerX,
+              cornerY: dragState.cornerY,
+              dragX: lx,
+              dragY: ly,
+              frontCanvas: dragState.frontCanvas,
+              underCanvas: dragState.underCanvas,
+              backCanvas: dragState.backCanvas,
+              drawStationaryFront: true
+            });
+            return;
+          }
+        }
+
+        // Hover corner peel preview (desktop mouse when idle & unzoomed)
+        if (!dragState && e.pointerType === 'mouse' && !pdfState.isFlipping && fl.zoom <= 1.02) {
+          const w = rect.width, h = rect.height;
+          const cornerZone = Math.min(96, fl.pageW * 0.25);
+          const nearTop = ly < cornerZone;
+          const nearBottom = ly > h - cornerZone;
+          const nearLeft = lx < cornerZone;
+          const nearRight = lx > w - cornerZone;
+
+          if ((nearLeft || nearRight) && (nearTop || nearBottom)) {
+            const dir = nearLeft ? (fl.isRtl ? 1 : -1) : (fl.isRtl ? -1 : 1);
+            const spec = getFlipTurnSpec(dir, fl.layout, pdfState.totalPages, fl.isSingle, fl.isRtl);
+            if (spec && !spec.reverseSingle) {
+              const cx = nearLeft ? 0 : w;
+              const cy = nearTop ? 0 : h;
+              const peelDistX = nearLeft ? 28 : -28;
+              const peelDistY = nearTop ? 18 : -18;
+              Promise.all([
+                getOrRenderFlipPage(spec.frontPage, fl.pageW, fl.pageH),
+                getOrRenderFlipPage(spec.underPage, fl.pageW, fl.pageH),
+                getOrRenderFlipPage(spec.backPage, fl.pageW, fl.pageH)
+              ]).then(([fc, uc, bc]) => {
+                if (dragState || pdfState.isFlipping) return;
+                drawPageCurl({
+                  pageW: fl.pageW,
+                  pageH: fl.pageH,
+                  isSingle: fl.isSingle,
+                  side: spec.side,
+                  cornerX: cx,
+                  cornerY: cy,
+                  dragX: cx + peelDistX,
+                  dragY: cy + peelDistY,
+                  frontCanvas: fc,
+                  underCanvas: uc,
+                  backCanvas: bc,
+                  drawStationaryFront: false
+                });
+              });
+              return;
+            }
+          }
+          clearFlipCurlCanvas();
+        }
+      });
+
+      function endPointer(e) {
+        if (panState && stage) {
+          stage.classList.remove('is-panning');
+          panState = null;
+          return;
+        }
+        if (!dragState) return;
+        const d = dragState;
+        dragState = null;
+
+        const fl = pdfState.flipLayout;
+        if (!fl) { pdfState.isFlipping = false; return; }
+
+        if (d.dragging && d.spec) {
+          const cornerX = d.spec.side === 'left' ? 0 : (fl.isSingle ? fl.pageW : fl.pageW * 2);
+          const targetEndX = d.spec.isSingle
+            ? (d.spec.side === 'left' ? fl.pageW : 0)
+            : (d.spec.side === 'left' ? fl.pageW * 2 : 0);
+
+          const movedFrac = Math.abs(d.curX - cornerX) / fl.pageW;
+          const dt = Math.max(1, Date.now() - d.startTime);
+          const velocity = Math.abs(d.curX - d.startX) / dt;
+          const commit = movedFrac > 0.34 || (movedFrac > 0.14 && velocity > 0.35);
+
+          if (commit) {
+            playPageFlipSound();
+            animateCurlTrajectory({
+              pageW: fl.pageW,
+              pageH: fl.pageH,
+              isSingle: d.spec.isSingle,
+              side: d.spec.side,
+              cornerX,
+              cornerY: d.cornerY,
+              startX: d.curX,
+              startY: d.curY,
+              endX: targetEndX,
+              endY: d.cornerY,
+              duration: 300,
+              frontCanvas: d.frontCanvas,
+              underCanvas: d.underCanvas,
+              backCanvas: d.backCanvas,
+              drawStationaryFront: true
+            }).then(() => {
+              pdfState.flipPage = d.spec.targetPage;
+              pdfState.isFlipping = false;
+              renderFlipbookSpread();
+            });
+          } else {
+            animateCurlTrajectory({
+              pageW: fl.pageW,
+              pageH: fl.pageH,
+              isSingle: d.spec.isSingle,
+              side: d.spec.side,
+              cornerX,
+              cornerY: d.cornerY,
+              startX: d.curX,
+              startY: d.curY,
+              endX: cornerX,
+              endY: d.cornerY,
+              duration: 240,
+              frontCanvas: d.frontCanvas,
+              underCanvas: d.underCanvas,
+              backCanvas: d.backCanvas,
+              drawStationaryFront: true
+            }).then(() => {
+              pdfState.isFlipping = false;
+              renderFlipbookSpread();
+            });
+          }
+          return;
+        }
+
+        // Quick tap/click -> trigger animated curl turn from clicked corner
+        const dtTap = Date.now() - d.startTime;
+        if (dtTap < 400 && d.direction && Math.hypot(d.curX - d.startX, d.curY - d.startY) <= 8) {
+          flipbookTurn(d.direction, d.cornerY);
+        }
+      }
+
+      surface.addEventListener('pointerup', endPointer);
+      surface.addEventListener('pointercancel', endPointer);
+      surface.addEventListener('mouseleave', () => {
+        if (!dragState && !pdfState.isFlipping) clearFlipCurlCanvas();
+      });
+    }
   }
 
   function initPdfTouchEvents() {
@@ -1496,33 +2544,6 @@
       }, { passive: true });
     }
 
-    const flipStage = document.getElementById('flipbookStage');
-    if (flipStage && !flipStage.dataset.touchBound) {
-      flipStage.dataset.touchBound = 'true';
-      let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
-      flipStage.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-          touchStartX = e.touches[0].clientX;
-          touchStartY = e.touches[0].clientY;
-          touchStartTime = Date.now();
-        }
-      }, { passive: true });
-
-      flipStage.addEventListener('touchend', (e) => {
-        if (!e.changedTouches || e.changedTouches.length === 0) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        const dt = Date.now() - touchStartTime;
-        if (dt < 600 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 2.2) {
-          if (dx < 0) {
-            flipbookTurn(1); // Swipe left -> Next
-          } else {
-            flipbookTurn(-1); // Swipe right -> Prev
-          }
-        }
-      }, { passive: true });
-    }
-
     const pageInput = document.getElementById('pdfPageInput');
     if (pageInput && !pageInput.dataset.bound) {
       pageInput.dataset.bound = 'true';
@@ -1541,20 +2562,12 @@
     if (flipInput && !flipInput.dataset.bound) {
       flipInput.dataset.bound = 'true';
       flipInput.addEventListener('change', (e) => {
-        const val = parseInt(e.target.value, 10);
-        if (!isNaN(val) && val >= 1 && val <= pdfState.totalPages) {
-          pdfState.flipPage = val;
-          renderFlipbookSpread();
-        }
+        jumpFlipPage(parseInt(e.target.value, 10));
       });
       flipInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
-          const val = parseInt(e.target.value, 10);
-          if (!isNaN(val) && val >= 1 && val <= pdfState.totalPages) {
-            pdfState.flipPage = val;
-            renderFlipbookSpread();
-            flipInput.blur();
-          }
+          jumpFlipPage(parseInt(e.target.value, 10));
+          flipInput.blur();
         }
       });
     }
@@ -1573,14 +2586,14 @@
         if (e.key === 'ArrowRight') {
           e.preventDefault();
           if (pdfState.mode === 'flipbook') {
-            flipbookTurn(ar() ? -1 : 1);
+            flipbookTurn(isFlipBookRtl() ? -1 : 1);
           } else {
             changePdfPage(ar() ? -1 : 1);
           }
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
           if (pdfState.mode === 'flipbook') {
-            flipbookTurn(ar() ? 1 : -1);
+            flipbookTurn(isFlipBookRtl() ? 1 : -1);
           } else {
             changePdfPage(ar() ? 1 : -1);
           }
@@ -1601,6 +2614,17 @@
   }
 
   function cleanupPdfReader() {
+    stopFlipAuto();
+    if (pdfState.flipCurl && pdfState.flipCurl.animId) {
+      cancelAnimationFrame(pdfState.flipCurl.animId);
+      pdfState.flipCurl.animId = null;
+    }
+    clearFlipCurlCanvas();
+    if (pdfState.flipPageCache) pdfState.flipPageCache.clear();
+    if (pdfState.flipThumbObserver) {
+      try { pdfState.flipThumbObserver.disconnect(); } catch (e) {}
+      pdfState.flipThumbObserver = null;
+    }
     if (pdfState.renderTask) {
       try { pdfState.renderTask.cancel(); } catch (e) { /* ignore */ }
       pdfState.renderTask = null;
@@ -1976,6 +3000,38 @@
         event.preventDefault();
         toggleFlipSpread();
         break;
+      case 'toggle-flip-thumbs':
+        event.preventDefault();
+        toggleFlipThumbs();
+        break;
+      case 'toggle-flip-auto':
+        event.preventDefault();
+        toggleFlipAuto();
+        break;
+      case 'cycle-flip-bg':
+        event.preventDefault();
+        cycleFlipBg();
+        break;
+      case 'flip-zoom-in':
+        event.preventDefault();
+        zoomFlipBook(0.25);
+        break;
+      case 'flip-zoom-out':
+        event.preventDefault();
+        zoomFlipBook(-0.25);
+        break;
+      case 'flip-zoom-reset':
+        event.preventDefault();
+        zoomFlipBook('reset');
+        break;
+      case 'flip-first':
+        event.preventDefault();
+        jumpFlipPage(1);
+        break;
+      case 'flip-last':
+        event.preventDefault();
+        jumpFlipPage(pdfState.totalPages || 1);
+        break;
       case 'flip-prev':
         event.preventDefault();
         flipbookTurn(-1);
@@ -1986,11 +3042,11 @@
         break;
       case 'flip-click-left':
         event.preventDefault();
-        flipbookTurn(ar() ? 1 : -1);
+        flipbookTurn(isFlipBookRtl() ? 1 : -1);
         break;
       case 'flip-click-right':
         event.preventDefault();
-        flipbookTurn(ar() ? -1 : 1);
+        flipbookTurn(isFlipBookRtl() ? -1 : 1);
         break;
       case 'pdf-prev':
         event.preventDefault();
