@@ -24,8 +24,8 @@
                     "noor":  "https://www.noor-book.com/%D9%83%D8%AA%D8%A8-%D8%AF-%D9%8A%D8%AD%D9%8A%D9%89-%D8%A7%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D9%85%D8%B1%D9%87%D8%A8%D9%8A-pdf",
                     "foulabook":  "https://foulabook.com/ar/author/%D8%AF.-%D9%8A%D8%AD%D9%89-%D8%A3%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D9%85%D8%B1%D9%87%D8%A8%D9%8A",
                     "youtube":  "https://www.youtube.com/watch?v=UrAJ7FA_CMs",
-                    "bio_ar":  "أكاديمي وباحث متخصص في أصول التربية والسياسات التربوية، يمتلك مسيرة مهنية وأكاديمية تمتد لأكثر من خمسة وثلاثين عاماً في التدريس العام والجامعي لمرحلتي البكالوريوس والدراسات العليا (تمهيدي الماجستير)، والإدارة الجامعية القيادية (رئاسة الكنترول، القبول والتسجيل، شؤون الطلاب، والوسائل التعليمية)، وتوصيف المقررات وتجويد التعليم الجامعي والعام. حاصل على درجة الدكتوراه في أصول التربية (السياسات التربوية) باللغة الإنجليزية عام 2016م، وأثمر إنتاجه العلمي عن تأليف (11) كتب منهجية وفكرية وتربوية، ونشر (9) أبحاث علمية محكمة في مجلات ومؤتمرات دولية وإقليمية في المملكة العربية السعودية وألمانيا والهند واليمن، إلى جانب (6) أبحاث ومؤلفات قيد النشر والتحكيم.",
-                    "bio_en":  "An academic and researcher specializing in educational foundations and educational policy, with a distinguished professional and academic career spanning over 35 years across public and university education (undergraduate and Master\u0027s preparatory levels), academic leadership (Examination Control, Admissions \u0026 Registration, Student Affairs, Educational Media), curriculum specification and quality enhancement. He holds a PhD in Educational Foundations (Educational Policy) in English (2016), has authored 11 scholarly, intellectual and pedagogical books, and published 9 peer-reviewed research papers in international and regional journals and conferences across Saudi Arabia, Germany, India and Yemen, alongside 6 works in press and under review.",
+                    "bio_ar":  "أكاديمي وباحث متخصص في أصول التربية والسياسات التربوية، يمتلك مسيرة مهنية وأكاديمية تمتد لأكثر من خمسة وثلاثين عاماً في التدريس العام والجامعي لمرحلتي البكالوريوس والدراسات العليا (تمهيدي الماجستير)، والإدارة الجامعية القيادية (رئاسة الكنترول، القبول والتسجيل، شؤون الطلاب، والوسائل التعليمية)، وتوصيف المقررات وتجويد التعليم الجامعي والعام. حاصل على درجة الدكتوراه في أصول التربية (السياسات التربوية) باللغة الإنجليزية عام 2016م، وأثمر إنتاجه العلمي عن تأليف (12) كتاباً منهجياً وفكرياً وتربوياً، ونشر (9) أبحاث علمية محكمة في مجلات ومؤتمرات دولية وإقليمية في المملكة العربية السعودية وألمانيا والهند واليمن، إلى جانب (6) أبحاث ومؤلفات قيد النشر والتحكيم.",
+                    "bio_en":  "An academic and researcher specializing in educational foundations and educational policy, with a distinguished professional and academic career spanning over 35 years across public and university education (undergraduate and Master\u0027s preparatory levels), academic leadership (Examination Control, Admissions \u0026 Registration, Student Affairs, Educational Media), curriculum specification and quality enhancement. He holds a PhD in Educational Foundations (Educational Policy) in English (2016), has authored 12 scholarly, intellectual and pedagogical books, and published 9 peer-reviewed research papers in international and regional journals and conferences across Saudi Arabia, Germany, India and Yemen, alongside 6 works in press and under review.",
                     "interests_ar":  [
                                          "السياسات التربوية والتخطيط التعليمي",
                                          "تربية المواطنة ومنظومة القيم",
@@ -44,6 +44,46 @@
                                      ]
                 },
     "books":  [
+                  {
+                      "id":  "book-17",
+                      "year":  2026,
+                      "pages":  380,
+                      "cat":  "thought",
+                      "typ":  "book",
+                      "title_ar":  "هموم مثقف عربي - الجزء الثاني",
+                      "title_en":  "The Concerns of an Arab Intellectual (Part 2)",
+                      "sub_ar":  "قراءات في قضايا الإنسان والمجتمع والأمة",
+                      "sub_en":  "Readings on Issues of the Human Being, Society, and the Nation",
+                      "pub_ar":  "إصدار المؤلف",
+                      "pub_en":  "Author\u0027s Edition",
+                      "c1":  "#1b2e3d",
+                      "c2":  "#2e5468",
+                      "accent":  "#c59b57",
+                      "summary_ar":  "امتدادٌ فكري للجزء الأول بعد قرابة أربع سنوات حفلت بالأحداث والتحولات الكبرى، يضم مقالات تتناول هموم الإنسان العربي والمسلم قراءةً وتحليلاً ونقداً واستشرافاً، ضمن رؤية تنطلق من الإيمان بأن بناء الإنسان هو المدخل الحقيقي لبناء الأوطان، وأن نهضة الأمم تبدأ من إصلاح الأفكار قبل إصلاح المؤسسات.",
+                      "summary_en":  "An intellectual continuation of Part 1 after nearly four years of profound events and transformations. This volume brings together essays addressing the concerns of the Arab and Muslim world through critical reading, analysis and foresight—grounded in the conviction that building the human being is the true gateway to building nations, and that renewal begins with reforming ideas before institutions.",
+                      "pdf":  "assets/pdfs/هموم مثقف عربي - الجزء الثاني - د. يحيى أحمد المرهبي.pdf",
+                      "cover":  "assets/images/covers/book-17.jpg",
+                      "chapters":  [
+                                       {
+                                           "title_ar":  "المقدمة: من ندرة المعلومات إلى أزمة الفهم وبناء الوعي",
+                                           "text_ar":  "يمثل هذا الجزء امتداداً لتجربة الجزء الأول (2022م) عبر مرحلة امتدت قرابة أربع سنوات حفلت بالأحداث والتحولات، مؤكداً أن أزمة عصرنا ليست في قلة المعلومات بل في ندرة الفهم، وأن مهمة المثقف هي التفتيش عن المعنى الكامن خلف الحدث وبناء وعي يميز بين الظواهر وأسبابها، وبين الانفعالات العابرة والسنن الحاكمة لحركة المجتمعات والتاريخ."
+                                       },
+                                       {
+                                           "title_ar":  "قضايا الوعي والعقل والمنهجية العلمية",
+                                           "text_ar":  "مقالات تتناول مسؤولية المثقف والعلم والمنهج، من بينها: ما وراء المنهج، المراجع الأجنبية، الدراسات السابقة خارطة طريق وليست قيداً، العقل بين راحة الوهم وتعب الحقيقة، ظلمات الجهل والعلم الزائف، إعمار العقل، المناقشة الأكاديمية وإملاءات السلطة، وطلب العلم وصناعته."
+                                       },
+                                       {
+                                           "title_ar":  "الدولة والمجتمع والتحولات العربية والإسلامية",
+                                           "text_ar":  "قراءات نقدية وتحليلية في واقع الأمة والدولة والمجتمع: الدولة بين الاستلاب والجمود، طوفان الأقصى وإعادة فرز الملفات، المثقف اليمني في مواجهة الانهيار المركب، الوطنية والقومية، الوحدة بين الحلم والبناء، الثورة والثورة المضادة، وخدمة المجتمع بوصفها وظيفة الجامعة المنسية."
+                                       },
+                                       {
+                                           "title_ar":  "التربية وبناء الإنسان والقيم الحضارية",
+                                           "text_ar":  "دراسات وتأملات في التربية والأسرة والقيم: علوم التربية بين سؤال المعنى وسؤال الفاعلية، التعليم حارساً للكرامة والحرية، الأسرة آخر الحصون، الميثاق الغليظ، الطفولة في البدء كان السؤال، الاستقامة والمنهجية، وكيف تُهزم القيم حين لا تجد من يعيشها."
+                                       }
+                                   ],
+                      "external_url":  "",
+                      "noor_url":  ""
+                  },
                   {
                       "id":  "book-01",
                       "year":  2026,
@@ -1255,7 +1295,7 @@
                      }
                  ],
     "stats":  {
-                  "books":  16,
+                  "books":  17,
                   "papers":  13,
                   "articles":  123,
                   "years":  "35+",

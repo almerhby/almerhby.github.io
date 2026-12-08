@@ -576,7 +576,8 @@
     'book-13': { reads: 1260, downloads: 780 },
     'book-14': { reads: 1140, downloads: 690 },
     'book-15': { reads: 990, downloads: 595 },
-    'book-16': { reads: 310, downloads: 0 }
+    'book-16': { reads: 310, downloads: 0 },
+    'book-17': { reads: 0, downloads: 0 }
   };
 
   const PAPER_DEFAULTS = {
