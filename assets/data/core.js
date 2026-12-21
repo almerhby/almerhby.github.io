@@ -1297,10 +1297,10 @@
     "stats":  {
                   "books":  17,
                   "papers":  13,
-                  "articles":  130,
+                  "articles":  131,
                   "years":  "35+",
                   "series":  50,
-                  "pieces":  174
+                  "pieces":  175
               },
     "collections":  [
                         {
